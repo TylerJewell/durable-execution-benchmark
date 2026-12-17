@@ -1,0 +1,35 @@
+[orchestrator dbos 19:59:16] batch dbos/ebs/standard/trial-e: workloads [w1a], points [fixed] (asynchronous points: S3 and S4 timed w1b, S4 at 130%; F1 and F2 timed w4)
+[orchestrator dbos 19:59:18] == w1a/fixed-3300: reset (default layout)
+[dbos 19:59:21] waiting for a Patroni leader and 2 streaming standbys
+[dbos 19:59:21] cluster: {"postgres-0":"Quorum Standby","postgres-1":"Quorum Standby","postgres-2":"Leader"}
+[dbos 19:59:21] waiting for a Patroni leader and 2 streaming standbys
+[dbos 19:59:22] cluster: {"postgres-b-0":"Quorum Standby","postgres-b-1":"Leader","postgres-b-2":"Quorum Standby"}
+[dbos 19:59:22] recreating database bench on postgres
+[dbos 19:59:22] recreating database bench on postgres-b
+[dbos 19:59:43] apps: one Akka cluster of 3 pods
+[orchestrator dbos 19:59:44] job lg-dbos-w1a-fixed-3300-main started (3 × loadgen run --system dbos --workload w1a --dbos-url http://dbos-app.dbos-app.svc.cluster.local:3000 --dbos-appdb postgresql://postgres:dbos@postgres.dbos.svc.cluster.lo)
+[orchestrator dbos 20:05:56] job lg-dbos-w1a-fixed-3300-main complete
+[orchestrator dbos 20:05:58] w1a/fixed-3300/main: {"offered_rate":3300,"throughput":3294.5899999999997,"ok":988377,"failed":0,"dropped":0,"unfinished":0,"p50_ms_max":35.519,"p99_ms_max":70.463,"p99_ms":70.271,"steps_match":true,"pass":true}
+[orchestrator dbos 20:05:58] == w1a/fixed-5000: reset (default layout)
+[dbos 20:06:03] waiting for a Patroni leader and 2 streaming standbys
+[dbos 20:06:03] cluster: {"postgres-0":"Quorum Standby","postgres-1":"Quorum Standby","postgres-2":"Leader"}
+[dbos 20:06:03] waiting for a Patroni leader and 2 streaming standbys
+[dbos 20:06:04] cluster: {"postgres-b-0":"Quorum Standby","postgres-b-1":"Leader","postgres-b-2":"Quorum Standby"}
+[dbos 20:06:04] recreating database bench on postgres
+[dbos 20:06:04] recreating database bench on postgres-b
+[dbos 20:06:29] apps: one Akka cluster of 3 pods
+[orchestrator dbos 20:06:30] job lg-dbos-w1a-fixed-5000-main started (3 × loadgen run --system dbos --workload w1a --dbos-url http://dbos-app.dbos-app.svc.cluster.local:3000 --dbos-appdb postgresql://postgres:dbos@postgres.dbos.svc.cluster.lo)
+[orchestrator dbos 20:12:42] job lg-dbos-w1a-fixed-5000-main complete
+[orchestrator dbos 20:12:44] w1a/fixed-5000/main: {"offered_rate":5000.001,"throughput":4989.886666666666,"ok":1496966,"failed":0,"dropped":0,"unfinished":0,"p50_ms_max":38.559,"p99_ms_max":96.063,"p99_ms":95.359,"steps_match":true,"pass":true}
+[orchestrator dbos 20:12:45] == w1a/fixed-6500: reset (default layout)
+[dbos 20:12:48] waiting for a Patroni leader and 2 streaming standbys
+[dbos 20:12:49] cluster: {"postgres-0":"Quorum Standby","postgres-1":"Quorum Standby","postgres-2":"Leader"}
+[dbos 20:12:49] waiting for a Patroni leader and 2 streaming standbys
+[dbos 20:12:49] cluster: {"postgres-b-0":"Quorum Standby","postgres-b-1":"Leader","postgres-b-2":"Quorum Standby"}
+[dbos 20:12:49] recreating database bench on postgres
+[dbos 20:12:50] recreating database bench on postgres-b
+[dbos 20:13:16] apps: one Akka cluster of 3 pods
+[orchestrator dbos 20:13:17] job lg-dbos-w1a-fixed-6500-main started (3 × loadgen run --system dbos --workload w1a --dbos-url http://dbos-app.dbos-app.svc.cluster.local:3000 --dbos-appdb postgresql://postgres:dbos@postgres.dbos.svc.cluster.lo)
+[orchestrator dbos 20:19:29] job lg-dbos-w1a-fixed-6500-main complete
+[orchestrator dbos 20:19:31] w1a/fixed-6500/main: {"offered_rate":6500.001,"throughput":6490.003333333334,"ok":1947001,"failed":0,"dropped":0,"unfinished":0,"p50_ms_max":48.543,"p99_ms_max":1287.167,"p99_ms":1282.047,"steps_match":true,"pass":false}
+[orchestrator dbos 20:19:31] batch dbos/ebs/standard/trial-e done; failed runs: 0

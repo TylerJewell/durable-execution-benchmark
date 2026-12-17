@@ -1,0 +1,18 @@
+[orchestrator dbos 18:38:09] batch dbos/ebs/standard/trial-a: workloads [w1a], points [fixed] (asynchronous points: S3 and S4 timed w1b, S4 at 130%; F1 and F2 timed w4)
+[orchestrator dbos 18:38:10] == w1a/fixed-1688: reset (default layout)
+[dbos 18:38:22] waiting for a Patroni leader and 2 streaming standbys
+[dbos 18:38:23] cluster: {"postgres-0":"Quorum Standby","postgres-1":"Quorum Standby","postgres-2":"Leader"}
+[dbos 18:38:23] recreating database bench
+[dbos 18:38:57] apps: one Akka cluster of 18 pods
+[orchestrator dbos 18:38:58] job lg-dbos-w1a-fixed-1688-main started (3 × loadgen run --system dbos --workload w1a --dbos-url http://dbos-app.dbos-app.svc.cluster.local:3000 --dbos-appdb postgresql://postgres:dbos@postgres.dbos.svc.cluster.lo)
+[orchestrator dbos 18:45:10] job lg-dbos-w1a-fixed-1688-main complete
+[orchestrator dbos 18:45:12] w1a/fixed-1688/main: {"offered_rate":1688.0010000000002,"throughput":1685.4866666666667,"ok":505646,"failed":0,"dropped":0,"unfinished":0,"p50_ms_max":35.199,"p99_ms_max":73.023,"p99_ms":72.767,"steps_match":true,"pass":true}
+[orchestrator dbos 18:45:12] == w1a/fixed-2532: reset (default layout)
+[dbos 18:45:26] waiting for a Patroni leader and 2 streaming standbys
+[dbos 18:45:26] cluster: {"postgres-0":"Quorum Standby","postgres-1":"Quorum Standby","postgres-2":"Leader"}
+[dbos 18:45:26] recreating database bench
+[dbos 18:45:50] apps: one Akka cluster of 18 pods
+[orchestrator dbos 18:45:52] job lg-dbos-w1a-fixed-2532-main started (3 × loadgen run --system dbos --workload w1a --dbos-url http://dbos-app.dbos-app.svc.cluster.local:3000 --dbos-appdb postgresql://postgres:dbos@postgres.dbos.svc.cluster.lo)
+[orchestrator dbos 18:52:03] job lg-dbos-w1a-fixed-2532-main complete
+[orchestrator dbos 18:52:06] w1a/fixed-2532/main: {"offered_rate":2532,"throughput":2529.846666666667,"ok":758954,"failed":0,"dropped":0,"unfinished":0,"p50_ms_max":40.959,"p99_ms_max":82.751,"p99_ms":82.751,"steps_match":true,"pass":true}
+[orchestrator dbos 18:52:06] batch dbos/ebs/standard/trial-a done; failed runs: 0

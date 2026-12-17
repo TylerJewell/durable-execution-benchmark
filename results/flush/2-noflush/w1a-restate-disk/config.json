@@ -1,0 +1,67 @@
+{
+ "containers": {
+  "bench-restate": {
+   "image": "ghcr.io/restatedev/restate:1.8.2-rc.1",
+   "image_id": "sha256:c83f56ef03e2d8749bc89403047c0b685bdaaed71c9d576a44a7f53bb5904ed1",
+   "env": [
+    "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+    "RESTATE_BIFROST__LOCAL__ROCKSDB_DISABLE_WAL_FSYNC=true",
+    "RESTATE_DISABLE_TELEMETRY=true",
+    "RESTATE_LOG_SERVER__ROCKSDB_DISABLE_WAL_FSYNC=true"
+   ],
+   "command": [
+    "/usr/local/bin/restate-server"
+   ],
+   "cpus": "0-13",
+   "tmpfs": null,
+   "volumes": [
+    "/restate-data"
+   ]
+  },
+  "bench-restate-app": {
+   "image": "bench-restate-app",
+   "image_id": "sha256:1a8869e25e0f9ac73d1354a71e123c2334db63ce12a11b2262bb4da839b2da4d",
+   "env": [
+    "NODE_ENV=production",
+    "NODE_PROCESSES=6",
+    "NODE_VERSION=26.15.0",
+    "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+    "RESTATE_LOGGING=WARN"
+   ],
+   "command": [
+    "docker-entrypoint.sh",
+    "dumb-init",
+    "node",
+    "./dist/app.js"
+   ],
+   "cpus": "0-13",
+   "tmpfs": null,
+   "volumes": []
+  },
+  "bench-restate-branch": {
+   "image": "bench-restate-app",
+   "image_id": "sha256:1a8869e25e0f9ac73d1354a71e123c2334db63ce12a11b2262bb4da839b2da4d",
+   "env": [
+    "METRICS_PORT=9465",
+    "NODE_ENV=production",
+    "NODE_PROCESSES=6",
+    "NODE_VERSION=26.15.0",
+    "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+    "PORT=9081",
+    "RESTATE_LOGGING=WARN",
+    "RESTATE_SERVICES=Branch"
+   ],
+   "command": [
+    "docker-entrypoint.sh",
+    "dumb-init",
+    "node",
+    "./dist/app.js"
+   ],
+   "cpus": "0-13",
+   "tmpfs": null,
+   "volumes": []
+  }
+ },
+ "host": "Docker Desktop, 22 CPUs, 33391538176 bytes",
+ "measured_at": "2026-12-16T14:28:39-0800"
+}

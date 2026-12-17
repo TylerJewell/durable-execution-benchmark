@@ -1,0 +1,200 @@
+[2m2026-12-16T16:31:27.649652Z[0m [32mINFO[0m [1;3;32mrestate_vqueues::migrations[0m[32m[32m
+  [1;32mStarting migration to vqueues[0m[32m
+    partition_id: 8[0m[32m[0m
+[2;3mon[0m rt:pp-8
+  [2;3min[0m [1;3mrestate_worker::partition::run[0m
+    partition_id: 8
+[2m2026-12-16T16:31:27.649807Z[0m [32mINFO[0m [1;3;32mrestate_vqueues::migrations[0m[32m[32m
+  [1;32m[VQueues Migration Completed] total=0 inbox=0 invoked=0 scheduled=0 paused=0 suspended=0 completed=0 skipped_completed=0 elapsed=155µs 309ns[0m[32m
+    partition_id: 8[0m[32m[0m
+[2;3mon[0m rt:pp-8
+  [2;3min[0m [1;3mrestate_worker::partition::run[0m
+    partition_id: 8
+[2m2026-12-16T16:31:27.649860Z[0m [32mINFO[0m [1;3;32mrestate_worker::partition::leadership[0m[32m[32m
+  [1;32mProcessor transitioned into becoming_leader. Will propose a `VersionBarrier` to enable [EnableUniqueRandomSeeds, EnableVqueues][0m[32m
+    partition_id: 0
+    leader_epoch: e2
+    campaign_duration: 4ms 739µs 545ns[0m[32m[0m
+[2;3mon[0m rt:pp-0
+  [2;3min[0m [1;3mrestate_worker::partition::run[0m
+    partition_id: 0
+[2m2026-12-16T16:31:27.650394Z[0m [32mINFO[0m [1;3;32mrestate_worker::partition::leadership[0m[32m[32m
+  [1;32mProcessor became leader of epoch e2. Spent 7ms 44µs 650ns as becoming_leader[0m[32m
+    campaign_duration: 11ms 259µs 340ns
+    partition_id: 8[0m[32m[0m
+[2;3mon[0m rt:pp-8
+  [2;3min[0m [1;3mrestate_worker::partition::run[0m
+    partition_id: 8
+[2m2026-12-16T16:31:27.652671Z[0m [32mINFO[0m [1;3;32mrestate_vqueues::migrations[0m[32m[32m
+  [1;32mStarting migration to vqueues[0m[32m
+    partition_id: 4[0m[32m[0m
+[2;3mon[0m rt:pp-4
+  [2;3min[0m [1;3mrestate_worker::partition::run[0m
+    partition_id: 4
+[2m2026-12-16T16:31:27.652759Z[0m [32mINFO[0m [1;3;32mrestate_worker::partition::leadership[0m[32m[32m
+  [1;32mProcessor transitioned into becoming_leader. Will propose a `VersionBarrier` to enable [EnableUniqueRandomSeeds, EnableVqueues][0m[32m
+    partition_id: 21
+    leader_epoch: e2
+    campaign_duration: 4ms 435µs 885ns[0m[32m[0m
+[2;3mon[0m rt:pp-21
+  [2;3min[0m [1;3mrestate_worker::partition::run[0m
+    partition_id: 21
+[2m2026-12-16T16:31:27.652768Z[0m [32mINFO[0m [1;3;32mrestate_vqueues::migrations[0m[32m[32m
+  [1;32m[VQueues Migration Completed] total=0 inbox=0 invoked=0 scheduled=0 paused=0 suspended=0 completed=0 skipped_completed=0 elapsed=98µs 493ns[0m[32m
+    partition_id: 4[0m[32m[0m
+[2;3mon[0m rt:pp-4
+  [2;3min[0m [1;3mrestate_worker::partition::run[0m
+    partition_id: 4
+[2m2026-12-16T16:31:27.653261Z[0m [32mINFO[0m [1;3;32mrestate_worker::partition::leadership[0m[32m[32m
+  [1;32mProcessor became leader of epoch e2. Spent 6ms 775µs 66ns as becoming_leader[0m[32m
+    campaign_duration: 11ms 167µs 14ns
+    partition_id: 4[0m[32m[0m
+[2;3mon[0m rt:pp-4
+  [2;3min[0m [1;3mrestate_worker::partition::run[0m
+    partition_id: 4
+[2m2026-12-16T16:31:27.655732Z[0m [32mINFO[0m [1;3;32mrestate_vqueues::migrations[0m[32m[32m
+  [1;32mStarting migration to vqueues[0m[32m
+    partition_id: 0[0m[32m[0m
+[2;3mon[0m rt:pp-0
+  [2;3min[0m [1;3mrestate_worker::partition::run[0m
+    partition_id: 0
+[2m2026-12-16T16:31:27.655869Z[0m [32mINFO[0m [1;3;32mrestate_worker::partition::leadership[0m[32m[32m
+  [1;32mProcessor transitioned into becoming_leader. Will propose a `VersionBarrier` to enable [EnableUniqueRandomSeeds, EnableVqueues][0m[32m
+    partition_id: 23
+    leader_epoch: e2
+    campaign_duration: 4ms 380µs 312ns[0m[32m[0m
+[2;3mon[0m rt:pp-23
+  [2;3min[0m [1;3mrestate_worker::partition::run[0m
+    partition_id: 23
+[2m2026-12-16T16:31:27.656148Z[0m [32mINFO[0m [1;3;32mrestate_vqueues::migrations[0m[32m[32m
+  [1;32m[VQueues Migration Completed] total=0 inbox=0 invoked=0 scheduled=0 paused=0 suspended=0 completed=0 skipped_completed=0 elapsed=416µs 762ns[0m[32m
+    partition_id: 0[0m[32m[0m
+[2;3mon[0m rt:pp-0
+  [2;3min[0m [1;3mrestate_worker::partition::run[0m
+    partition_id: 0
+[2m2026-12-16T16:31:27.656814Z[0m [32mINFO[0m [1;3;32mrestate_worker::partition::leadership[0m[32m[32m
+  [1;32mProcessor became leader of epoch e2. Spent 6ms 931µs 977ns as becoming_leader[0m[32m
+    campaign_duration: 11ms 693µs 260ns
+    partition_id: 0[0m[32m[0m
+[2;3mon[0m rt:pp-0
+  [2;3min[0m [1;3mrestate_worker::partition::run[0m
+    partition_id: 0
+[2m2026-12-16T16:31:27.659195Z[0m [32mINFO[0m [1;3;32mrestate_vqueues::migrations[0m[32m[32m
+  [1;32mStarting migration to vqueues[0m[32m
+    partition_id: 21[0m[32m[0m
+[2;3mon[0m rt:pp-21
+  [2;3min[0m [1;3mrestate_worker::partition::run[0m
+    partition_id: 21
+[2m2026-12-16T16:31:27.659236Z[0m [32mINFO[0m [1;3;32mrestate_worker::partition::leadership[0m[32m[32m
+  [1;32mProcessor transitioned into becoming_leader. Will propose a `VersionBarrier` to enable [EnableUniqueRandomSeeds, EnableVqueues][0m[32m
+    partition_id: 5
+    leader_epoch: e2
+    campaign_duration: 4ms 792µs 658ns[0m[32m[0m
+[2;3mon[0m rt:pp-5
+  [2;3min[0m [1;3mrestate_worker::partition::run[0m
+    partition_id: 5
+[2m2026-12-16T16:31:27.659376Z[0m [32mINFO[0m [1;3;32mrestate_vqueues::migrations[0m[32m[32m
+  [1;32m[VQueues Migration Completed] total=0 inbox=0 invoked=0 scheduled=0 paused=0 suspended=0 completed=0 skipped_completed=0 elapsed=181µs 629ns[0m[32m
+    partition_id: 21[0m[32m[0m
+[2;3mon[0m rt:pp-21
+  [2;3min[0m [1;3mrestate_worker::partition::run[0m
+    partition_id: 21
+[2m2026-12-16T16:31:27.660091Z[0m [32mINFO[0m [1;3;32mrestate_worker::partition::leadership[0m[32m[32m
+  [1;32mProcessor became leader of epoch e2. Spent 7ms 317µs 258ns as becoming_leader[0m[32m
+    campaign_duration: 11ms 767µs 410ns
+    partition_id: 21[0m[32m[0m
+[2;3mon[0m rt:pp-21
+  [2;3min[0m [1;3mrestate_worker::partition::run[0m
+    partition_id: 21
+[2m2026-12-16T16:31:27.662387Z[0m [32mINFO[0m [1;3;32mrestate_vqueues::migrations[0m[32m[32m
+  [1;32mStarting migration to vqueues[0m[32m
+    partition_id: 23[0m[32m[0m
+[2;3mon[0m rt:pp-23
+  [2;3min[0m [1;3mrestate_worker::partition::run[0m
+    partition_id: 23
+[2m2026-12-16T16:31:27.662472Z[0m [32mINFO[0m [1;3;32mrestate_vqueues::migrations[0m[32m[32m
+  [1;32m[VQueues Migration Completed] total=0 inbox=0 invoked=0 scheduled=0 paused=0 suspended=0 completed=0 skipped_completed=0 elapsed=85µs 831ns[0m[32m
+    partition_id: 23[0m[32m[0m
+[2;3mon[0m rt:pp-23
+  [2;3min[0m [1;3mrestate_worker::partition::run[0m
+    partition_id: 23
+[2m2026-12-16T16:31:27.662794Z[0m [32mINFO[0m [1;3;32mrestate_worker::partition::leadership[0m[32m[32m
+  [1;32mProcessor transitioned into becoming_leader. Will propose a `VersionBarrier` to enable [EnableUniqueRandomSeeds, EnableVqueues][0m[32m
+    partition_id: 3
+    leader_epoch: e2
+    campaign_duration: 4ms 971µs 300ns[0m[32m[0m
+[2;3mon[0m rt:pp-3
+  [2;3min[0m [1;3mrestate_worker::partition::run[0m
+    partition_id: 3
+[2m2026-12-16T16:31:27.662919Z[0m [32mINFO[0m [1;3;32mrestate_worker::partition::leadership[0m[32m[32m
+  [1;32mProcessor became leader of epoch e2. Spent 7ms 30µs 881ns as becoming_leader[0m[32m
+    campaign_duration: 11ms 429µs 596ns
+    partition_id: 23[0m[32m[0m
+[2;3mon[0m rt:pp-23
+  [2;3min[0m [1;3mrestate_worker::partition::run[0m
+    partition_id: 23
+[2m2026-12-16T16:31:27.664153Z[0m [32mINFO[0m [1;3;32mrestate_vqueues::migrations[0m[32m[32m
+  [1;32mStarting migration to vqueues[0m[32m
+    partition_id: 5[0m[32m[0m
+[2;3mon[0m rt:pp-5
+  [2;3min[0m [1;3mrestate_worker::partition::run[0m
+    partition_id: 5
+[2m2026-12-16T16:31:27.664300Z[0m [32mINFO[0m [1;3;32mrestate_vqueues::migrations[0m[32m[32m
+  [1;32m[VQueues Migration Completed] total=0 inbox=0 invoked=0 scheduled=0 paused=0 suspended=0 completed=0 skipped_completed=0 elapsed=146µs 951ns[0m[32m
+    partition_id: 5[0m[32m[0m
+[2;3mon[0m rt:pp-5
+  [2;3min[0m [1;3mrestate_worker::partition::run[0m
+    partition_id: 5
+[2m2026-12-16T16:31:27.664512Z[0m [32mINFO[0m [1;3;32mrestate_worker::partition::leadership[0m[32m[32m
+  [1;32mProcessor transitioned into becoming_leader. Will propose a `VersionBarrier` to enable [EnableUniqueRandomSeeds, EnableVqueues][0m[32m
+    partition_id: 14
+    leader_epoch: e2
+    campaign_duration: 3ms 445µs 56ns[0m[32m[0m
+[2;3mon[0m rt:pp-14
+  [2;3min[0m [1;3mrestate_worker::partition::run[0m
+    partition_id: 14
+[2m2026-12-16T16:31:27.664760Z[0m [32mINFO[0m [1;3;32mrestate_worker::partition::leadership[0m[32m[32m
+  [1;32mProcessor became leader of epoch e2. Spent 5ms 503µs 927ns as becoming_leader[0m[32m
+    campaign_duration: 10ms 316µs 604ns
+    partition_id: 5[0m[32m[0m
+[2;3mon[0m rt:pp-5
+  [2;3min[0m [1;3mrestate_worker::partition::run[0m
+    partition_id: 5
+[2m2026-12-16T16:31:27.666294Z[0m [32mINFO[0m [1;3;32mrestate_vqueues::migrations[0m[32m[32m
+  [1;32mStarting migration to vqueues[0m[32m
+    partition_id: 3[0m[32m[0m
+[2;3mon[0m rt:pp-3
+  [2;3min[0m [1;3mrestate_worker::partition::run[0m
+    partition_id: 3
+[2m2026-12-16T16:31:27.666400Z[0m [32mINFO[0m [1;3;32mrestate_vqueues::migrations[0m[32m[32m
+  [1;32m[VQueues Migration Completed] total=0 inbox=0 invoked=0 scheduled=0 paused=0 suspended=0 completed=0 skipped_completed=0 elapsed=106µs 893ns[0m[32m
+    partition_id: 3[0m[32m[0m
+[2;3mon[0m rt:pp-3
+  [2;3min[0m [1;3mrestate_worker::partition::run[0m
+    partition_id: 3
+[2m2026-12-16T16:31:27.666840Z[0m [32mINFO[0m [1;3;32mrestate_worker::partition::leadership[0m[32m[32m
+  [1;32mProcessor became leader of epoch e2. Spent 4ms 9µs 685ns as becoming_leader[0m[32m
+    campaign_duration: 9ms 17µs 747ns
+    partition_id: 3[0m[32m[0m
+[2;3mon[0m rt:pp-3
+  [2;3min[0m [1;3mrestate_worker::partition::run[0m
+    partition_id: 3
+[2m2026-12-16T16:31:27.668068Z[0m [32mINFO[0m [1;3;32mrestate_vqueues::migrations[0m[32m[32m
+  [1;32mStarting migration to vqueues[0m[32m
+    partition_id: 14[0m[32m[0m
+[2;3mon[0m rt:pp-14
+  [2;3min[0m [1;3mrestate_worker::partition::run[0m
+    partition_id: 14
+[2m2026-12-16T16:31:27.668141Z[0m [32mINFO[0m [1;3;32mrestate_vqueues::migrations[0m[32m[32m
+  [1;32m[VQueues Migration Completed] total=0 inbox=0 invoked=0 scheduled=0 paused=0 suspended=0 completed=0 skipped_completed=0 elapsed=73µs 709ns[0m[32m
+    partition_id: 14[0m[32m[0m
+[2;3mon[0m rt:pp-14
+  [2;3min[0m [1;3mrestate_worker::partition::run[0m
+    partition_id: 14
+[2m2026-12-16T16:31:27.668867Z[0m [32mINFO[0m [1;3;32mrestate_worker::partition::leadership[0m[32m[32m
+  [1;32mProcessor became leader of epoch e2. Spent 4ms 304µs 540ns as becoming_leader[0m[32m
+    campaign_duration: 7ms 800µs 229ns
+    partition_id: 14[0m[32m[0m
+[2;3mon[0m rt:pp-14
+  [2;3min[0m [1;3mrestate_worker::partition::run[0m
+    partition_id: 14

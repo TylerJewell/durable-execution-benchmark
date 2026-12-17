@@ -1,0 +1,88 @@
+{
+ "containers": {
+  "bench-akka": {
+   "image": "durable-execution:latest",
+   "image_id": "sha256:41269fd6fdd021317130c5653084ac4ab8a5539ea3bbf43e57de7f869f878c9e",
+   "env": [
+    "BRANCH_URL=http://127.0.0.1:9010",
+    "DB_HOST=127.0.0.1",
+    "DB_PASSWORD=postgres",
+    "JAVA_HOME=/opt/java/openjdk",
+    "JAVA_TOOL_OPTIONS=-Dakka.runtime.call-home.enabled=false",
+    "JAVA_VERSION=jdk-25.0.5+8",
+    "LANG=en_US.UTF-8",
+    "LANGUAGE=en_US:en",
+    "LC_ALL=en_US.UTF-8",
+    "PATH=/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+    "STANDALONE_SINGLE_NODE=true"
+   ],
+   "command": [
+    "java",
+    "-cp",
+    "/maven/*",
+    "-Dconfig.resource=runtime-standalone.conf",
+    "kalix.runtime.AkkaRuntimeMain"
+   ],
+   "cpus": "0-13",
+   "tmpfs": null,
+   "volumes": []
+  },
+  "bench-akka-branch": {
+   "image": "durable-execution:latest",
+   "image_id": "sha256:41269fd6fdd021317130c5653084ac4ab8a5539ea3bbf43e57de7f869f878c9e",
+   "env": [
+    "DB_DATABASE=branch",
+    "DB_HOST=127.0.0.1",
+    "DB_PASSWORD=postgres",
+    "HTTP_PORT=9010",
+    "JAVA_HOME=/opt/java/openjdk",
+    "JAVA_TOOL_OPTIONS=-Dakka.remote.artery.canonical.port=25521 -Dakka.runtime.call-home.enabled=false",
+    "JAVA_VERSION=jdk-25.0.5+8",
+    "LANG=en_US.UTF-8",
+    "LANGUAGE=en_US:en",
+    "LC_ALL=en_US.UTF-8",
+    "MANAGEMENT_PORT=8559",
+    "METRICS_PORT=9091",
+    "OTC_CONTAINER_PORT=13134",
+    "PATH=/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+    "REMOTING_PORT=25521",
+    "STANDALONE_SINGLE_NODE=true",
+    "USER_SERVICE_PORT=8081"
+   ],
+   "command": [
+    "java",
+    "-cp",
+    "/maven/*",
+    "-Dconfig.resource=runtime-standalone.conf",
+    "kalix.runtime.AkkaRuntimeMain"
+   ],
+   "cpus": "0-13",
+   "tmpfs": null,
+   "volumes": []
+  },
+  "bench-postgres": {
+   "image": "postgres:18",
+   "image_id": "sha256:8d6ed4b5a1f44557313cab42a8951c53d1b86ccc899266bcee2ee1ee84076c14",
+   "env": [
+    "GOSU_VERSION=1.19",
+    "LANG=en_US.utf8",
+    "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/lib/postgresql/18/bin",
+    "PGDATA=/var/lib/postgresql/18/docker",
+    "PG_MAJOR=18",
+    "PG_VERSION=18.6-1.pgdg13+2",
+    "POSTGRES_PASSWORD=postgres"
+   ],
+   "command": [
+    "docker-entrypoint.sh",
+    "postgres"
+   ],
+   "cpus": "0-13",
+   "tmpfs": null,
+   "volumes": [
+    "/var/lib/postgresql"
+   ]
+  }
+ },
+ "host": "Docker Desktop, 22 CPUs, 33391538176 bytes",
+ "measured_at": "2026-12-16T08:42:45-0800"
+}

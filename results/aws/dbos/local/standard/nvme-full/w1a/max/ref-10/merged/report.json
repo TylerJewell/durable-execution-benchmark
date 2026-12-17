@@ -1,0 +1,101 @@
+{
+  "system": "dbos",
+  "workload": "w1a",
+  "run_id": "nvme-full-w1a-max-ref-10",
+  "instances": [
+    "i0",
+    "i1",
+    "i2"
+  ],
+  "unfinished": 0,
+  "phases": [
+    {
+      "name": "warmup",
+      "kind": "warmup",
+      "measured": false,
+      "planned_s": 30,
+      "offered_rate": 9.999,
+      "start": "2026-12-16T23:51:37.600738948Z",
+      "end": "2026-12-16T23:52:07.689366718Z",
+      "scheduled": 306,
+      "dropped": 0,
+      "ok": 306,
+      "failed": 0,
+      "retries": 0,
+      "reattaches": 0,
+      "throughput": 10.200000000000001,
+      "failures_by_cause": {},
+      "attempt_errors_by_cause": {},
+      "latency_source": "exact",
+      "latency": {
+        "count": 306,
+        "mean_ms": 41.223895424836606,
+        "p50_ms": 38.911,
+        "p90_ms": 49.023,
+        "p99_ms": 85.247,
+        "p999_ms": 247.551,
+        "max_ms": 247.551,
+        "hdr": "HISTFAAAAQ142jTOMaoUTRQF4Dtf3dv9F8PQDM0wDL/wkBdN9BADEQMxcgkuwtjIUMXQ4OEO3IOB+3AdLkG6e6yizilOnTrnPvn8OEfsfsW22o13C/x+/BGv/2zCl3eee+sqhEnlnb17kR+98OBDhtlJmZyNRntdN/O/ZjI5iPU4OivlIuyFOYU7V53GSCOIITSRFiJu9pJCxzHLsgNWa2lWU4bKEJkBIiO1XARbZBaaEkNlDZoQabB96VpuLeQaWrLEfxqO2lD/JjwILfcGklBbUsC0VTCK9doyFhS6yUWkpjEplbenpy4ZDpzyJPJq1HS19OoOzJQHz7xx1p281N1775XmJ5/Kt7OvO993/g4A/IMT1A=="
+      },
+      "instance_p99_ms": {
+        "i0": 60.031,
+        "i1": 65.055,
+        "i2": 85.247
+      },
+      "send_lag": {
+        "count": 306,
+        "mean_ms": 0.5150130718954246,
+        "p50_ms": 0.491,
+        "p90_ms": 0.969,
+        "p99_ms": 1.058,
+        "p999_ms": 1.086,
+        "max_ms": 1.086,
+        "hdr": "HISTFAAAAPV42jTQ0YkcOxCF4dqvSlOIphmaYWiWexcH4CCcnDPYFByOnx2HQzBWj/UgiapfqnPO/98/HxFvP+Na+Trf/m6/Pn/Et99X4cOwiUrBJKRdlRA1JU1VIAlDrNYQskJKaqvwVTiEuX4UtZuVToF3SdHG9cRcEHfNXlKoljZPUaF1dd0NwiiHTddD6NqEUA+brDYquSRpWeMyRRo1pDCFrLlMheDLKqZheHdqD8OtTdPAuVqhaWH885/uOLR6Um0jXsi9znX7uNGepLgivaWuXGrzNfmwVbVdEP4zSG1iGqadfZFSYrzyruEg3MlaZDuc/gwA2FoNNw=="
+      }
+    },
+    {
+      "name": "measure",
+      "kind": "measured",
+      "measured": true,
+      "planned_s": 60,
+      "offered_rate": 9.999,
+      "start": "2026-12-16T23:52:07.600738948Z",
+      "end": "2026-12-16T23:53:07.689366718Z",
+      "scheduled": 604,
+      "dropped": 0,
+      "ok": 604,
+      "failed": 0,
+      "retries": 0,
+      "reattaches": 0,
+      "throughput": 10.066666666666666,
+      "failures_by_cause": {},
+      "attempt_errors_by_cause": {},
+      "latency_source": "exact",
+      "latency": {
+        "count": 604,
+        "mean_ms": 28.219788079470174,
+        "p50_ms": 28.767,
+        "p90_ms": 34.751,
+        "p99_ms": 38.943,
+        "p999_ms": 39.903,
+        "max_ms": 40.255,
+        "hdr": "HISTFAAAAUp42jzQzY3dRhAE4PbXNTNLPCyIh3fwwTYciA8OwUk5g01BWSgLHRSHQhD4s+KAnOmpqq5q/vn/x6vKt7qevvffjs/3jy/174/r4ut//jH87XfLipenZtPebSlPHl6OPZvFZqPEib20pU/685SVMrwnS9mQUnblpFqGIdsvcmlp2a/zdVT+Mow0+ymso5wj+zSUPG/xgfbhiM2w5tCKIsZcytIeB4aaI61mKUpJShrjDaVVroxG0lppw4hOCpF1zRQjD3eCztQpzu5Kx+VettstPevuKJkIDApaM1k5aKkUSSekomRJa0HfkzbXO1NXpBGF0z7lWIumlZGkZmtKBu7mKYpm91nOBRulTDVVNDNnPMf6lJWhsineZlHmbDLlkiZ9s+ewQ+vME3DqMtJ27fyv46jjnqZ5OHgHoAzNYJ0XuyV/ePk5AJc+EEY="
+      },
+      "instance_p99_ms": {
+        "i0": 35.935,
+        "i1": 37.567,
+        "i2": 39.423
+      },
+      "send_lag": {
+        "count": 604,
+        "mean_ms": 0.5509867549668872,
+        "p50_ms": 0.583,
+        "p90_ms": 0.946,
+        "p99_ms": 1.063,
+        "p999_ms": 1.072,
+        "max_ms": 1.081,
+        "hdr": "HISTFAAAAS942jTR7c1ttQ4E4LmPJ8leWvfVETpC/IBeaI4OTgsUQhXUQQlof5CJnPHYSqzJb3/8+J74K+81n/N/z/D3jz/z+z9v4VfLiBBjdG24rMb3DulUHintNKaj3aGx2iWaJ99Sy0uJ3uJYvYSjR0cqgsFB+sU40hA3q7GzsRgxjSV+MsgLBvvyqrT8/DgYdW0HvfWy+CKYvcyOWBhqHHsspCjLYvX2jMKYggPFN2N1dQyngRFILfm4Slx+eWXvHOnCVJ47GsTDYC9BsyOGqFRjvWB63CWcvgTmfenZjEc+EzjyqjZkm/1VOtsgxa3zaTKuzfHidch7nCcaq2/rGuI8Ssz/x5uYbX+6Z4+0LWG1RvTWmP+evFxYHBW3NOV+MkKN1SO8v7ADSxmMb/4dAIeKDY4="
+      }
+    }
+  ]
+}

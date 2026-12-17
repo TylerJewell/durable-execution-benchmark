@@ -1,0 +1,10 @@
+[orchestrator dbos 17:55:57] batch dbos/ebs/standard/rehearsal2: workloads [w1a], points [smoke] (asynchronous points: S3 and S4 timed w1b, S4 at 130%; F1 and F2 timed w4)
+[orchestrator dbos 17:55:57] == w1a/smoke: reset (default layout)
+[dbos 17:56:10] waiting for a Patroni leader and 2 streaming standbys
+[dbos 17:56:11] cluster: {"postgres-0":"Quorum Standby","postgres-1":"Quorum Standby","postgres-2":"Leader"}
+[dbos 17:56:11] recreating database bench
+[dbos 17:56:35] apps: one Akka cluster of 18 pods
+[orchestrator dbos 17:56:35] job lg-dbos-w1a-smoke-main started (3 × loadgen run --system dbos --workload w1a --dbos-url http://dbos-app.dbos-app.svc.cluster.local:3000 --dbos-appdb postgresql://postgres:dbos@postgres.dbos.svc.cluster.lo)
+[orchestrator dbos 17:57:26] job lg-dbos-w1a-smoke-main complete
+[orchestrator dbos 17:57:28] w1a/smoke/main: {"offered_rate":99.999,"throughput":99.4,"ok":2982,"failed":0,"dropped":0,"unfinished":0,"p50_ms_max":37.279,"p99_ms_max":59.167,"p99_ms":52.511,"steps_match":true,"pass":true}
+[orchestrator dbos 17:57:28] batch dbos/ebs/standard/rehearsal2 done; failed runs: 0

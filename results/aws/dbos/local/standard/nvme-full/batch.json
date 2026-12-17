@@ -1,0 +1,12 @@
+{
+  "system": "dbos",
+  "stack": "dbos",
+  "profile": "local",
+  "workloads": "w1a",
+  "points": "low max high",
+  "async_workload": "w4",
+  "s3_s4_workload": "w1b",
+  "s4_overload_pct": 130,
+  "harness_image": "123456789012.dkr.ecr.us-east-1.amazonaws.com/bench/orchestrator@sha256:ac82a1a2dc901a046358dc94f488459cb5278b7169108bb3a8ae0e36715825b7",
+  "workload_naming": 2
+}

@@ -1,0 +1,80 @@
+# The Akka service in the place of the DBOS app: the same names, ports, nodes and pod sizes, so the published
+# orchestrator and load generator find it unmodified. One Deployment is one Akka cluster.
+# dbos.sh fills in ${APP_IMAGE}, ${APP_REPLICAS}, ${CONTACT_POINTS}, ${STACK}
+# and the values of settings.sh.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: akka-app
+  namespace: dbos-app
+spec:
+  replicas: ${APP_REPLICAS}
+  selector:
+    matchLabels: { app: akka-app }
+  template:
+    metadata:
+      labels:
+        app: akka-app
+        bench/app: dbos
+    spec:
+      nodeSelector: { bench/pool: "apps-${STACK}" }
+      tolerations:
+        - { key: bench/pool, operator: Equal, value: "apps-${STACK}", effect: NoSchedule }
+      topologySpreadConstraints:
+        - maxSkew: 1
+          topologyKey: kubernetes.io/hostname
+          whenUnsatisfiable: DoNotSchedule
+          labelSelector:
+            matchLabels: { app: akka-app }
+      containers:
+        - name: app
+          image: ${APP_IMAGE}
+          env:
+            - name: KUBERNETES_NAMESPACE
+              valueFrom: { fieldRef: { fieldPath: metadata.namespace } }
+            - name: KUBERNETES_POD_NAME
+              valueFrom: { fieldRef: { fieldPath: metadata.name } }
+            # More than half of the pods, so pods that start together can't form two clusters
+            - { name: REQUIRED_CONTACT_POINT_NR, value: "${CONTACT_POINTS}" }
+            - { name: SELECTOR_LABEL_VALUE, value: akka-app }
+            - { name: DB_HOST, value: postgres.dbos.svc.cluster.local }
+            - { name: DB_DATABASE, value: bench }
+            - { name: DB_USER, value: postgres }
+            - { name: DB_PASSWORD, value: unused }
+            - { name: STEP_METRICS_PORT, value: "9464" }
+            # akka.sh license creates it; without one, Akka stops after 15 minutes
+            - name: AKKA_LICENSE_KEY
+              valueFrom: { secretKeyRef: { name: akka-license, key: key, optional: true } }
+            # Heap settings from Akka's self-managed deployment documentation
+            - { name: JAVA_TOOL_OPTIONS, value: "-XX:InitialRAMPercentage=60 -XX:MaxRAMPercentage=60 -XX:MaxHeapFreeRatio=100 -XX:+AlwaysPreTouch -Dakka.runtime.call-home.enabled=false ${APP_OPTIONS}" }
+          ports:
+            - { name: http, containerPort: 9000 }
+            - { name: management, containerPort: 8558 }
+            - { name: metrics, containerPort: 9464 }
+          readinessProbe:
+            httpGet: { path: /ready, port: management }
+            periodSeconds: 5
+          resources:
+            requests: { cpu: "${APP_CPU}", memory: ${APP_MEMORY} }
+            limits: { cpu: "${APP_CPU}", memory: ${APP_MEMORY} }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: dbos-app
+  namespace: dbos-app
+spec:
+  selector: { app: akka-app }
+  ports:
+    - { name: http, port: 3000, targetPort: http }
+---
+apiVersion: monitoring.coreos.com/v1
+kind: PodMonitor
+metadata:
+  name: akka-app
+  namespace: dbos-app
+spec:
+  selector:
+    matchLabels: { bench/app: dbos }
+  podMetricsEndpoints:
+    - { port: metrics, path: /metrics }

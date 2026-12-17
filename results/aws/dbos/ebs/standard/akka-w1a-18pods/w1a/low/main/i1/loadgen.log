@@ -1,0 +1,7 @@
+phase warmup       33.3 req/s for 1m0s
+phase measure      33.3 req/s for 5m0s
+PHASE 0 warmup name=warmup rate=33.333 t=2026-12-16T17:58:37.320317497Z
+PHASE 1 measured name=measure rate=33.333 t=2026-12-16T17:59:37.320317497Z
+PHASE 2 end t=2026-12-16T18:04:37.320317497Z
+warmup     rate     33.3/s  ok     1913  failed      0  dropped      0  retries      0  p50    36.58 ms  p99   346.11 ms  max  2179.07 ms
+measure    rate     33.3/s  ok    10038  failed      0  dropped      0  retries      0  p50    28.27 ms  p99    35.87 ms  max   108.42 ms

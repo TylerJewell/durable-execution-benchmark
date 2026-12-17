@@ -1,0 +1,12 @@
+{
+  "system": "dbos",
+  "stack": "dbos",
+  "profile": "ebs",
+  "workloads": "w1a",
+  "points": "smoke",
+  "async_workload": "w4",
+  "s3_s4_workload": "w1b",
+  "s4_overload_pct": 130,
+  "harness_image": "123456789012.dkr.ecr.us-east-1.amazonaws.com/bench/orchestrator@sha256:eeb13ff11a1751a5274b1f0a0b705f1503d0c443ece1b8ae2d14f6a03dc822a4",
+  "workload_naming": 2
+}

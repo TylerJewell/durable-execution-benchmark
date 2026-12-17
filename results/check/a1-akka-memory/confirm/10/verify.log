@@ -1,0 +1,10 @@
+verifying 583 entities on restate
+{
+  "system": "restate",
+  "entities_checked": 583,
+  "counters_checked": 5830,
+  "exact": 5830,
+  "within_unknown": 0,
+  "mismatches": 0,
+  "ok": true
+}

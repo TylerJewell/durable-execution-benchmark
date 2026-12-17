@@ -1,0 +1,32 @@
+# What Akka's cluster formation needs in Kubernetes: to find its own pods. Applied once, by `dbos.sh install`.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: dbos-app
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: akka-cluster
+  namespace: dbos-app
+rules:
+  - apiGroups: [""]
+    resources: [pods]
+    verbs: [get, watch, list, patch]
+  - apiGroups: [apps]
+    resources: [replicasets]
+    verbs: [get, list]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: akka-cluster
+  namespace: dbos-app
+subjects:
+  - kind: ServiceAccount
+    name: default
+    namespace: dbos-app
+roleRef:
+  kind: Role
+  name: akka-cluster
+  apiGroup: rbac.authorization.k8s.io

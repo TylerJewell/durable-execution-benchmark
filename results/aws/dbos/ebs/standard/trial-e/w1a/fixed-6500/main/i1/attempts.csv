@@ -1,0 +1,10 @@
+unix_ms,phase,cause,count
+1797452009010,warmup,http_500,122
+1797452010010,warmup,http_500,107
+1797452011010,warmup,http_500,25
+1797452013010,warmup,conn,52
+1797452014010,warmup,conn,1
+1797452059010,measure,timeout,74
+1797452060010,measure,timeout,54
+1797452061010,measure,timeout,271
+1797452062010,measure,timeout,91

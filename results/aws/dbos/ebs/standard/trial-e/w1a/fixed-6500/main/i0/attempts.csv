@@ -1,0 +1,8 @@
+unix_ms,phase,cause,count
+1797452008987,warmup,http_500,117
+1797452009987,warmup,http_500,96
+1797452010987,warmup,http_500,48
+1797452058987,measure,timeout,144
+1797452059987,measure,timeout,125
+1797452060987,measure,timeout,179
+1797452061987,measure,timeout,94

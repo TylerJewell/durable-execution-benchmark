@@ -1,0 +1,18 @@
+[orchestrator dbos 18:53:44] batch dbos/ebs/standard/trial-b: workloads [w1a], points [fixed] (asynchronous points: S3 and S4 timed w1b, S4 at 130%; F1 and F2 timed w4)
+[orchestrator dbos 18:53:45] == w1a/fixed-2532: reset (default layout)
+[dbos 18:53:59] waiting for a Patroni leader and 2 streaming standbys
+[dbos 18:54:00] cluster: {"postgres-0":"Quorum Standby","postgres-1":"Quorum Standby","postgres-2":"Leader"}
+[dbos 18:54:00] recreating database bench
+[dbos 18:54:28] apps: one Akka cluster of 18 pods
+[orchestrator dbos 18:54:29] job lg-dbos-w1a-fixed-2532-main started (3 × loadgen run --system dbos --workload w1a --dbos-url http://dbos-app.dbos-app.svc.cluster.local:3000 --dbos-appdb postgresql://postgres:dbos@postgres.dbos.svc.cluster.lo)
+[orchestrator dbos 19:00:41] job lg-dbos-w1a-fixed-2532-main complete
+[orchestrator dbos 19:00:43] w1a/fixed-2532/main: {"offered_rate":2532,"throughput":2529.846666666667,"ok":758954,"failed":0,"dropped":0,"unfinished":0,"p50_ms_max":37.119,"p99_ms_max":74.879,"p99_ms":74.751,"steps_match":true,"pass":true}
+[orchestrator dbos 19:00:44] == w1a/fixed-3300: reset (default layout)
+[dbos 19:00:55] waiting for a Patroni leader and 2 streaming standbys
+[dbos 19:00:55] cluster: {"postgres-0":"Quorum Standby","postgres-1":"Quorum Standby","postgres-2":"Leader"}
+[dbos 19:00:55] recreating database bench
+[dbos 19:01:18] apps: one Akka cluster of 18 pods
+[orchestrator dbos 19:01:19] job lg-dbos-w1a-fixed-3300-main started (3 × loadgen run --system dbos --workload w1a --dbos-url http://dbos-app.dbos-app.svc.cluster.local:3000 --dbos-appdb postgresql://postgres:dbos@postgres.dbos.svc.cluster.lo)
+[orchestrator dbos 19:07:31] job lg-dbos-w1a-fixed-3300-main complete
+[orchestrator dbos 19:07:33] w1a/fixed-3300/main: {"offered_rate":3300,"throughput":3294.5899999999997,"ok":988377,"failed":0,"dropped":0,"unfinished":0,"p50_ms_max":48.255,"p99_ms_max":8716.287,"p99_ms":8699.903,"steps_match":true,"pass":false}
+[orchestrator dbos 19:07:34] batch dbos/ebs/standard/trial-b done; failed runs: 0

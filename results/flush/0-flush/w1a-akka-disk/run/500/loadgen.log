@@ -1,0 +1,11 @@
+phase warmup      500.0 req/s for 15s
+phase measure     500.0 req/s for 30s
+PHASE 0 warmup name=warmup rate=500 t=2026-12-16T22:04:47.426845702Z
+PHASE 1 measured name=measure rate=500 t=2026-12-16T22:05:02.426845702Z
+PHASE 2 end t=2026-12-16T22:05:32.426845702Z
+warmup     rate    500.0/s  ok     7467  failed      0  dropped      0  retries   2375  p50  7761.92 ms  p99 13705.22 ms  max 13836.29 ms
+  attempt errors: map[http_500:2375]
+measure    rate    500.0/s  ok    10594  failed   4513  dropped      0  retries  27615  p50 25722.88 ms  p99 29704.19 ms  max 29999.10 ms
+  failures: map[conn:33 http_500:54 timeout:4426]
+  attempt errors: map[conn:13455 http_500:14247 timeout:4426]
+exit code 0

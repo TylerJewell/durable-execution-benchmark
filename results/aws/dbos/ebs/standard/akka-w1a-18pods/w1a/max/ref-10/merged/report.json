@@ -1,0 +1,101 @@
+{
+  "system": "dbos",
+  "workload": "w1a",
+  "run_id": "akka-w1a-18pods-w1a-max-ref-10",
+  "instances": [
+    "i0",
+    "i1",
+    "i2"
+  ],
+  "unfinished": 0,
+  "phases": [
+    {
+      "name": "warmup",
+      "kind": "warmup",
+      "measured": false,
+      "planned_s": 30,
+      "offered_rate": 9.999,
+      "start": "2026-12-16T18:07:31.513915804Z",
+      "end": "2026-12-16T18:08:01.590529825Z",
+      "scheduled": 306,
+      "dropped": 0,
+      "ok": 306,
+      "failed": 0,
+      "retries": 0,
+      "reattaches": 0,
+      "throughput": 10.200000000000001,
+      "failures_by_cause": {},
+      "attempt_errors_by_cause": {},
+      "latency_source": "exact",
+      "latency": {
+        "count": 306,
+        "mean_ms": 65.78520261437909,
+        "p50_ms": 54.463,
+        "p90_ms": 63.103,
+        "p99_ms": 260.095,
+        "p999_ms": 298.495,
+        "max_ms": 298.495,
+        "hdr": "HISTFAAAAPp42kzNPYoUcRAF8Opfvf63TTOMsiwG6yKGGxjJxgYewQOYmBl5BMHMcBE8gHcwMDY2M/ESHkF2pgXr1cerelTVk493F1XTlzpb73W6T7/uvtbLP+fBj7eONh8mzz3V2uo4XJuV1amnbA5KjaM0GqVh1Seaso4mi1SKsz9olTXpRA3GTJEeFaW0ZbTFkllJSiU1qOyHM1pajxQnWcFImFlUzCkprRT6BDpUJJtmcfDvaSrp9L7RlI3WWVOkLPlPm/e4h20nrVw4aLlXj66sGs9curHkVjl45Morn+L35PNDN75PfnLrnccuvbC5tnrtDe9tvk3+DgCI6xNq"
+      },
+      "instance_p99_ms": {
+        "i0": 253.695,
+        "i1": 244.479,
+        "i2": 260.095
+      },
+      "send_lag": {
+        "count": 306,
+        "mean_ms": 0.5287516339869284,
+        "p50_ms": 0.535,
+        "p90_ms": 0.961,
+        "p99_ms": 1.064,
+        "p999_ms": 1.088,
+        "max_ms": 1.088,
+        "hdr": "HISTFAAAAPB42jTQwYkcMRCF4bdfSSOEaIZm8GGw74txEE7OGWwKjskp+OoQzHT36gcV9Ur8SPr26+ORvP3Nueqqb6/tz8fv/Px3Bu+MllbkwNSZInaIabWuRPRbyNGI4dk2Qje0pVsM8bTEVKIceTduZd6m7ouyiSVOrzLkgtLFOS82G2mbYbYueBiHZLo3HaW0YehsquVSdvH9qENdvUkYQj+4RqJ0FtMwdXcRT6SVtOXeHohCvTK7rxZpfNrb5+XzOt0VnbtBDEvJQSniblGGshselq0dn0/p7M5HtGlgKKW3Vm3YFD/odkURptiId/4PANXwDRw="
+      }
+    },
+    {
+      "name": "measure",
+      "kind": "measured",
+      "measured": true,
+      "planned_s": 60,
+      "offered_rate": 9.999,
+      "start": "2026-12-16T18:08:01.513915804Z",
+      "end": "2026-12-16T18:09:01.590529825Z",
+      "scheduled": 604,
+      "dropped": 0,
+      "ok": 604,
+      "failed": 0,
+      "retries": 0,
+      "reattaches": 0,
+      "throughput": 10.066666666666666,
+      "failures_by_cause": {},
+      "attempt_errors_by_cause": {},
+      "latency_source": "exact",
+      "latency": {
+        "count": 604,
+        "mean_ms": 43.94852980132452,
+        "p50_ms": 44.287,
+        "p90_ms": 50.495,
+        "p99_ms": 55.423,
+        "p999_ms": 58.143,
+        "max_ms": 61.887,
+        "hdr": "HISTFAAAAQl42jzQ241cNxCE4dqPxZ6zF8MwBgs/rHNxBE7BTsYZbArSgxJSCnpVCMKZWSxJNJtVP2/91//v18Q197Y+5oczfH//kr9/3oWv//r24B8XV8u1j/4UaVgusO0z6To7OQNFK7VFb/qRNrS2WS1r0lSdq8FIEQ1H24ZpzuRGjU4okTvcQ9ul1InqbixzKZaGDWPplOgWMKsbud0i9PPcEEdmoXevzeh0tGlj5FgcQrR9CkUmL9MJAi/aCqkamT7eqGJNY2lKtTW3v09PIKp8vCBPwpL2cFiNjv1ZjwXS8NzOMyo2LudYLJmuxvNt+5677Td+d5Gxu/zh1ebVqzfbm/jPjwe/BgB4oA53"
+      },
+      "instance_p99_ms": {
+        "i0": 54.623,
+        "i1": 53.695,
+        "i2": 55.423
+      },
+      "send_lag": {
+        "count": 604,
+        "mean_ms": 0.5449437086092713,
+        "p50_ms": 0.549,
+        "p90_ms": 0.979,
+        "p99_ms": 1.068,
+        "p999_ms": 1.081,
+        "max_ms": 1.089,
+        "hdr": "HISTFAAAATZ42kTSy3EzRwwE4PaHnh2uVSodeHUuTs4ZKAXH5IOjcAguckn9i8LiMehBFzB//PV9T/yb65uX/e3x++f77/z535XYPi156iYv2cZXu8ToKjm4NdQQueVpEO1lV/P7acTtzhDSiGFQlzfOLmLsR4DUNNIxJaZNXWXOC7U5rYd0OR+nR/OmvYToUsfG6hyBabvsPqvacVqNcoo4e8ybTefYh83uK2fxuj5Nx6K7msYzCqurIvaBKT4uCPPwxVza6WvYzpvVXYa8p7WKpRRbylg9O7gbebfwhh5jrgUQOvRkqlYtPdK8ehAnMbzIp72jgbFMrS7xYddyL9vYMIiva1lGnEekzZGKqKXL6LBqNfR4hp1eoOiH6eX6oeba0g/bFEZ02YclT4xYCJ/8emvdlk//DwCScA2G"
+      }
+    }
+  ]
+}
