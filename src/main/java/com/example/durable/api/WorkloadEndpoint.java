@@ -16,6 +16,7 @@ import com.example.durable.application.SequenceRun;
 import com.example.durable.application.SequentialRun;
 import com.example.durable.application.SequentialWorkflow;
 import com.example.durable.domain.StepCounter;
+import com.typesafe.config.Config;
 import java.util.List;
 import java.util.UUID;
 
@@ -31,9 +32,11 @@ public class WorkloadEndpoint extends AbstractHttpEndpoint {
   public record AddRequest(int idx, long delta) {}
 
   private final ComponentClient componentClient;
+  private final boolean sequentialOnEntity;
 
-  public WorkloadEndpoint(ComponentClient componentClient) {
+  public WorkloadEndpoint(ComponentClient componentClient, Config config) {
     this.componentClient = componentClient;
+    this.sequentialOnEntity = config.getBoolean("benchmark.sequential-on-entity");
   }
 
   /** W1a, W1b. */
@@ -41,6 +44,9 @@ public class WorkloadEndpoint extends AbstractHttpEndpoint {
   public HttpResponse sequential(int steps) {
     if (steps < 1) {
       return HttpResponses.badRequest("steps must be at least 1");
+    }
+    if (sequentialOnEntity) {
+      return sequentialOnEntity(steps);
     }
     return json(SequentialRun.start(componentClient, requestId(), new SequentialWorkflow.Start(steps, 0))
             .await());

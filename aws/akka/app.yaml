@@ -42,6 +42,7 @@ spec:
             - { name: DB_USER, value: postgres }
             - { name: DB_PASSWORD, value: unused }
             - { name: STEP_METRICS_PORT, value: "9464" }
+            - { name: SEQUENTIAL_ON_ENTITY, value: "${SEQUENTIAL_ON_ENTITY}" }
             # akka.sh license creates it; without one, Akka stops after 15 minutes
             - name: AKKA_LICENSE_KEY
               valueFrom: { secretKeyRef: { name: akka-license, key: key, optional: true } }
