@@ -12,6 +12,7 @@ import com.example.durable.application.CounterEntity;
 import com.example.durable.application.FanOutRun;
 import com.example.durable.application.FanOutWorkflow;
 import com.example.durable.application.FanOutWorkflow.Branches;
+import com.example.durable.application.SequenceRun;
 import com.example.durable.application.SequentialRun;
 import com.example.durable.application.SequentialWorkflow;
 import com.example.durable.domain.StepCounter;
@@ -43,6 +44,15 @@ public class WorkloadEndpoint extends AbstractHttpEndpoint {
     }
     return json(SequentialRun.start(componentClient, requestId(), new SequentialWorkflow.Start(steps, 0))
             .await());
+  }
+
+  /** W1a, W1b on an entity instead of a workflow. */
+  @Post("/entity/w/seq/{steps}")
+  public HttpResponse sequentialOnEntity(int steps) {
+    if (steps < 1) {
+      return HttpResponses.badRequest("steps must be at least 1");
+    }
+    return json(SequenceRun.finish(componentClient, requestId(), steps));
   }
 
   /** W2a, W2b. */

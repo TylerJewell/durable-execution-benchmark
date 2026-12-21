@@ -49,18 +49,20 @@ public class WorkloadEndpointIntegrationTest extends TestKitSupport {
         .invoke();
   }
 
-  @Test
-  public void sequentialAnswersWithTheLastStepResult() throws Exception {
-    assertThat(post("/w/seq/3", newId(), null, String.class)).hasSize(128).startsWith("step-2:");
-    assertThat(post("/w/seq/10", newId(), null, String.class)).hasSize(128).startsWith("step-9:");
+  @ParameterizedTest
+  @ValueSource(strings = {"/w/seq/", "/entity/w/seq/"})
+  public void sequentialAnswersWithTheLastStepResult(String path) throws Exception {
+    assertThat(post(path + 3, newId(), null, String.class)).hasSize(128).startsWith("step-2:");
+    assertThat(post(path + 10, newId(), null, String.class)).hasSize(128).startsWith("step-9:");
   }
 
-  @Test
-  public void repeatedRequestReturnsTheFirstResult() throws Exception {
+  @ParameterizedTest
+  @ValueSource(strings = {"/w/seq/3", "/entity/w/seq/3"})
+  public void repeatedRequestReturnsTheFirstResult(String path) throws Exception {
     var id = newId();
-    var first = post("/w/seq/3", id, null, String.class);
+    var first = post(path, id, null, String.class);
     var steps = stepsRun();
-    assertThat(post("/w/seq/3", id, null, String.class)).isEqualTo(first);
+    assertThat(post(path, id, null, String.class)).isEqualTo(first);
     assertThat(stepsRun()).isEqualTo(steps);
   }
 
@@ -110,7 +112,7 @@ public class WorkloadEndpointIntegrationTest extends TestKitSupport {
 
   @ParameterizedTest
   @CsvSource({
-    "/w/seq/3, 3", "/w/seq/10, 10", "/w/seqRemote/3, 3", "/w/seqRemote/10, 10",
+    "/w/seq/3, 3", "/w/seq/10, 10", "/entity/w/seq/3, 3", "/entity/w/seq/10, 10", "/w/seqRemote/3, 3", "/w/seqRemote/10, 10",
     "/w/fanout, 8", "/in-step/w/fanout, 8", "/w/fanoutLocal, 24", "/w/fanoutRemote, 24"
   })
   public void runsEveryStepOnce(String path, int expected) throws Exception {

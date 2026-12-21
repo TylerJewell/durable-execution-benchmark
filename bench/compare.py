@@ -1,7 +1,8 @@
 """Compare Akka and Restate on one machine: raise the request rate until one fails, then confirm the highest that passed.
 
 usage: compare.py LOADGEN_DIR OUT_DIR WORKLOAD CELL RATE [RATE ...]
-WORKLOAD: w1a w1b w2a w2b w3a w3b w4 a1, or w3a-in-step: w3a with the 8 steps inside one durable step (Akka only)
+WORKLOAD: w1a w1b w2a w2b w3a w3b w4 a1, or w3a-in-step: w3a with the 8 steps inside one durable step (Akka only),
+          or w1a-entity w1b-entity: the steps on an entity instead of a workflow (Akka only)
 CELL: akka-memory | restate-memory | akka-disk | restate-disk
 AKKA_OPTS in the environment adds JVM options to both Akka processes. They are recorded with the results.
 
@@ -28,7 +29,9 @@ from pathlib import Path
 SYSTEM_CPUS, LOADGEN_CPUS = "0-13", "14-19"
 WARMUP_S, RAMP_S, MEASURE_S, CLIMB_S = 60, 15, 30, 15
 MAX_SEND_LAG_MS = 100
-STEPS = {"w1a": 3, "w1b": 10, "w2a": 3, "w2b": 10, "w3a": 8, "w3a-in-step": 8, "w3b": 24, "w4": 24}
+STEPS = {"w1a": 3, "w1b": 10, "w1a-entity": 3, "w1b-entity": 10, "w2a": 3, "w2b": 10, "w3a": 8, "w3a-in-step": 8, "w3b": 24, "w4": 24}
+# Other forms of a workload on Akka, each under its own path
+VARIANTS = {"-in-step": "/in-step", "-entity": "/entity"}
 CONTAINERS = {"akka": ["bench-akka", "bench-akka-branch", "bench-postgres"],
               "restate": ["bench-restate", "bench-restate-app", "bench-restate-branch"]}
 INGRESS = {"akka": "http://127.0.0.1:9000", "restate": "http://127.0.0.1:8080"}
@@ -93,10 +96,18 @@ def start_restate(storage):
         "http://127.0.0.1:8080/W/seqRemote", "-H", "content-type: application/json", "-d", "3"))
 
 
+def variant(workload):
+    """The published workload's name, and the path prefix of the form of it to run."""
+    for suffix, path in VARIANTS.items():
+        if workload.endswith(suffix):
+            return workload.removesuffix(suffix), path
+    return workload, ""
+
+
 def target(system, workload):
     if system == "restate":
         return ["--system", "restate", "--restate-ingress", INGRESS["restate"], "--restate-scope", "request"]
-    return ["--system", "dbos", "--dbos-url", INGRESS["akka"] + ("/in-step" if workload.endswith("-in-step") else "")]
+    return ["--system", "dbos", "--dbos-url", INGRESS["akka"] + variant(workload)[1]]
 
 
 def steps_run(system):
@@ -129,7 +140,7 @@ def load(loadgen, system, workload, rate, out, warmup, measure):
     docker("rm", "-f", "bench-loadgen", check=False)
     docker("run", "-d", "--name", "bench-loadgen", "--network", "host", "--cpuset-cpus", LOADGEN_CPUS,
            "--ulimit", "nofile=200000:200000", "-v", f"{loadgen}:/lg:ro", "-v", f"{out.resolve()}:/out", "alpine:3",
-           "/lg/loadgen", "run", *target(system, workload), "--workload", workload.removesuffix("-in-step"), "--rate", rate,
+           "/lg/loadgen", "run", *target(system, workload), "--workload", variant(workload)[0], "--rate", rate,
            "--warmup", f"{warmup}s", "--duration", f"{measure}s", "--drain", "30s", "--request-deadline", "30s", "--out", "/out")
     time.sleep(warmup + measure / 2)
     # A container that has ended has no statistics.
