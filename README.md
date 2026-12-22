@@ -16,7 +16,7 @@ This repository holds an Akka implementation of Restate's [durable execution ben
 
 ## Untuned results with lanes
 
-W1a, on gp3 disks with the published pod layout (18 pods of 2 CPUs), the published database and Akka's default settings. Nothing is tuned: the changes are all in the service's code, which uses only the public Akka SDK. Batch `lanes-8192-final`, run on 2026-12-22.
+W1a, on gp3 disks with the published pod layout (18 pods of 2 CPUs), the published database and Akka's default settings. Nothing is tuned: the changes are all in the service's code, which uses only the public Akka SDK. Batch `lanes-8192-final`, run on 2026-12-22 (UTC).
 
 | | Restate (published) | Akka, lanes | DBOS (published) |
 |---|---|---|---|

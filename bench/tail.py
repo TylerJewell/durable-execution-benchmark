@@ -4,6 +4,7 @@ usage: tail.py LOADGEN_DIR OUT_DIR STORAGE RATE ROUNDS FORM [FORM ...]     FORM:
 
 Each run starts from empty storage and a new process. `cold` is the first 30 s of load once the service has started, and
 `settled` 60 s after that and 30 s of climbing. The needs are those of compare.py. One JSON line per run in OUT_DIR/tail.jsonl.
+The forms entity-no-recovery and lanes-batched in results/tail need the switches of commit 7afd042.
 """
 import json, os, sys, time
 from pathlib import Path
@@ -12,10 +13,8 @@ import compare
 
 FORMS = {
     "entity": ("w1a-entity", ""),
-    "entity-no-recovery": ("w1a-entity", "-Dbenchmark.sequence-recovery=false"),
     "entity-warm": ("w1a-entity", "-Dbenchmark.warm-up=20s"),
-    "lanes": ("w1a-lane", "-Dbenchmark.lanes=256 -Dbenchmark.lane-batch=1"),
-    "lanes-batched": ("w1a-lane", "-Dbenchmark.lanes=16"),
+    "lanes": ("w1a-lane", "-Dbenchmark.lanes=256"),
 }
 
 
