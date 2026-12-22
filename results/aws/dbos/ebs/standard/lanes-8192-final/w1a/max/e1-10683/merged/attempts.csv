@@ -1,0 +1,10 @@
+unix_s,phase,cause,count
+1797906798,measure,http_500,3
+1797906799,measure,http_500,1
+1797906800,measure,http_500,1
+1797906800,measure,http_503,9
+1797906801,measure,http_500,1
+1797906801,measure,http_503,47
+1797906802,measure,http_503,88
+1797906803,measure,http_503,64
+1797906804,measure,http_503,30

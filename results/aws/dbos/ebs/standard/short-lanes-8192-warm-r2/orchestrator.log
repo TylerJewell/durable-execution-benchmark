@@ -1,0 +1,18 @@
+[orchestrator dbos 00:21:32] batch dbos/ebs/standard/short-lanes-8192-warm-r2: workloads [w1a], points [fixed] (asynchronous points: S3 and S4 timed w1b, S4 at 130%; F1 and F2 timed w4)
+[orchestrator dbos 00:21:33] == w1a/fixed-5342: reset (default layout)
+[dbos 00:21:41] waiting for a Patroni leader and 2 streaming standbys
+[dbos 00:21:42] cluster: {"postgres-0":"Leader","postgres-1":"Quorum Standby","postgres-2":"Quorum Standby"}
+[dbos 00:21:42] recreating database bench on postgres
+[dbos 00:22:42] apps: one Akka cluster of 18 pods
+[orchestrator dbos 00:22:43] job lg-dbos-w1a-fixed-5342-main started (3 × loadgen run --system dbos --workload w1a --dbos-url http://dbos-app.dbos-app.svc.cluster.local:3000 --dbos-appdb postgresql://postgres:dbos@postgres.dbos.svc.cluster.lo)
+[orchestrator dbos 00:28:55] job lg-dbos-w1a-fixed-5342-main complete
+[orchestrator dbos 00:28:57] w1a/fixed-5342/main: {"offered_rate":5342.001,"throughput":5332.116666666667,"ok":1599635,"failed":0,"dropped":0,"unfinished":0,"p50_ms_max":14.711,"p99_ms_max":36.895,"p99_ms":36.191,"steps_match":true,"pass":true}
+[orchestrator dbos 00:28:58] == w1a/fixed-9000: reset (default layout)
+[dbos 00:29:19] waiting for a Patroni leader and 2 streaming standbys
+[dbos 00:29:19] cluster: {"postgres-0":"Leader","postgres-1":"Quorum Standby","postgres-2":"Quorum Standby"}
+[dbos 00:29:19] recreating database bench on postgres
+[dbos 00:30:39] apps: one Akka cluster of 18 pods
+[orchestrator dbos 00:30:41] job lg-dbos-w1a-fixed-9000-main started (3 × loadgen run --system dbos --workload w1a --dbos-url http://dbos-app.dbos-app.svc.cluster.local:3000 --dbos-appdb postgresql://postgres:dbos@postgres.dbos.svc.cluster.lo)
+[orchestrator dbos 00:36:52] job lg-dbos-w1a-fixed-9000-main complete
+[orchestrator dbos 00:36:55] w1a/fixed-9000/main: {"offered_rate":9000,"throughput":8986.726666666666,"ok":2696018,"failed":0,"dropped":0,"unfinished":0,"p50_ms_max":21.967,"p99_ms_max":8626.175,"p99_ms":8163.327,"steps_match":true,"pass":false}
+[orchestrator dbos 00:36:55] batch dbos/ebs/standard/short-lanes-8192-warm-r2 done; failed runs: 0
