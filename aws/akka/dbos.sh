@@ -29,8 +29,10 @@ cmd_databases() {
   wait_cluster repair
   for PG in $DB_CLUSTERS; do
     log "recreating database bench on $PG"
-    # the runtime creates its own tables when it starts
-    psql_leader -c "DROP DATABASE IF EXISTS bench WITH (FORCE)" -c "CREATE DATABASE bench" -c "CHECKPOINT"
+    # The runtime creates its own tables when it starts. The A1 preload writes DBOS's table `entity`, which Akka
+    # never reads: an actor that was never written holds zeros, the preloaded state.
+    psql_leader -c "DROP DATABASE IF EXISTS bench WITH (FORCE)" -c "CREATE DATABASE bench" \
+      -c '\connect bench' -c "CREATE TABLE entity (id text PRIMARY KEY, vals bigint[])" -c "CHECKPOINT"
   done
 }
 
