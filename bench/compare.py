@@ -29,9 +29,9 @@ from pathlib import Path
 SYSTEM_CPUS, LOADGEN_CPUS = "0-13", "14-19"
 WARMUP_S, RAMP_S, MEASURE_S, CLIMB_S = 60, 15, 30, 15
 MAX_SEND_LAG_MS = 100
-STEPS = {"w1a": 3, "w1b": 10, "w1a-entity": 3, "w1b-entity": 10, "w2a": 3, "w2b": 10, "w3a": 8, "w3a-in-step": 8, "w3b": 24, "w4": 24}
+STEPS = {"w1a": 3, "w1b": 10, "w1a-entity": 3, "w1b-entity": 10, "w1a-lane": 3, "w1b-lane": 10, "w2a": 3, "w2b": 10, "w3a": 8, "w3a-in-step": 8, "w3b": 24, "w4": 24}
 # Other forms of a workload on Akka, each under its own path
-VARIANTS = {"-in-step": "/in-step", "-entity": "/entity"}
+VARIANTS = {"-in-step": "/in-step", "-entity": "/entity", "-lane": "/lane"}
 CONTAINERS = {"akka": ["bench-akka", "bench-akka-branch", "bench-postgres"],
               "restate": ["bench-restate", "bench-restate-app", "bench-restate-branch"]}
 INGRESS = {"akka": "http://127.0.0.1:9000", "restate": "http://127.0.0.1:8080"}
