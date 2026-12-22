@@ -63,8 +63,10 @@ cmd_apps() {
   [ "${1:?layout}" = default ] || die "layout $1 is not built for Akka: W2a, W2b and W4 need a second service"
   export APP_IMAGE CONTACT_POINTS=$((APP_REPLICAS / 2 + 1))
   APP_OPTIONS="$APP_OPTIONS$(database_options)"
+  # Without a license the runtime stops after 15 minutes, which a short run does not reveal
+  kubectl -n "$APP_NS" get secret akka-license >/dev/null 2>&1 || die "no akka-license secret: run akka.sh license"
   apps_down
-  envsubst '${APP_IMAGE} ${APP_REPLICAS} ${CONTACT_POINTS} ${STACK} ${APP_CPU} ${APP_MEMORY} ${APP_OPTIONS} ${SEQUENTIAL_ON_ENTITY}' <"$HERE/app.yaml" | kubectl apply -f - >/dev/null
+  envsubst '${APP_IMAGE} ${APP_REPLICAS} ${CONTACT_POINTS} ${STACK} ${APP_CPU} ${APP_MEMORY} ${APP_OPTIONS} ${SEQUENTIAL_ON_ENTITY} ${SEQUENTIAL_ON_LANE} ${WARM_UP}' <"$HERE/app.yaml" | kubectl apply -f - >/dev/null
   kubectl -n "$APP_NS" rollout status deployment/akka-app --timeout=10m >/dev/null ||
     { app_pods >&2; kubectl -n "$APP_NS" logs deployment/akka-app --tail=40 >&2; die "the app pods did not become ready"; }
   local i seen

@@ -19,7 +19,7 @@ public final class Startup {
   private Startup() {}
 
   public static void run(ComponentClient client, TimerScheduler timers, Config config) {
-    if (config.getBoolean("benchmark.lane-recovery")) {
+    if (config.getBoolean("benchmark.sequential-on-lane")) {
       LaneRecovery.start(client, timers, config.getInt("benchmark.lanes"));
     }
     warmUp(client, config, config.getDuration("benchmark.warm-up"));

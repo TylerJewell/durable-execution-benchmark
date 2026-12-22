@@ -2,6 +2,7 @@ package com.example.durable.application;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import akka.javasdk.testkit.TestKit;
 import akka.javasdk.testkit.TestKitSupport;
 import com.example.durable.application.LaneEntity.NextStep;
 import com.example.durable.application.LaneEntity.NextSteps;
@@ -18,6 +19,12 @@ import org.junit.jupiter.api.Test;
 public class LaneRecoveryIntegrationTest extends TestKitSupport {
 
   private final com.typesafe.config.Config config = ConfigFactory.load();
+
+  @Override
+  protected TestKit.Settings testKitSettings() {
+    // Recovery runs only when /w/seq is served by lanes.
+    return TestKit.Settings.DEFAULT.withAdditionalConfig("benchmark.sequential-on-lane = true");
+  }
 
   @Test
   public void finishesASequenceWhoseCallerStoppedAfterTheFirstStep() {

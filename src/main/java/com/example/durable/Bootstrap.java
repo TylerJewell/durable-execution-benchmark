@@ -4,10 +4,8 @@ import akka.javasdk.ServiceSetup;
 import akka.javasdk.annotations.Setup;
 import akka.javasdk.client.ComponentClient;
 import akka.javasdk.timer.TimerScheduler;
-import com.example.durable.application.SequenceRecoveryConsumer;
 import com.example.durable.application.Startup;
 import com.typesafe.config.Config;
-import java.util.Set;
 
 @Setup
 public class Bootstrap implements ServiceSetup {
@@ -26,10 +24,5 @@ public class Bootstrap implements ServiceSetup {
   public void onStartup() {
     StepMetrics.start();
     Startup.run(componentClient, timers, config);
-  }
-
-  @Override
-  public Set<Class<?>> disabledComponents() {
-    return config.getBoolean("benchmark.sequence-recovery") ? Set.of() : Set.of(SequenceRecoveryConsumer.class);
   }
 }
