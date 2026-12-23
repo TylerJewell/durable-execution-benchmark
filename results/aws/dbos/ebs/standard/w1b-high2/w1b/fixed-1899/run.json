@@ -1,0 +1,135 @@
+{
+  "system": "dbos",
+  "stack": "dbos",
+  "profile": "ebs",
+  "mode": "standard",
+  "batch": "w1b-high2",
+  "workload": "w1b",
+  "run": "fixed-1899",
+  "harness_image": "123456789012.dkr.ecr.us-east-1.amazonaws.com/bench/orchestrator@sha256:66e7019a268ed497857d34ca652faf9e13a70fbc0853b8fa0a3d2c40a9f84fe5",
+  "images": [
+    "123456789012.dkr.ecr.us-east-1.amazonaws.com/bench/dbos-app@sha256:93ea2b29434de9d943d5e63150e15a241550ed591dfefdaba855a24003c080aa",
+    "123456789012.dkr.ecr.us-east-1.amazonaws.com/bench/postgres@sha256:54850b4b21e9d2415b83cfc2c70da43b3639b4dabcc21dc64b4757aca6d0c715"
+  ],
+  "app_env": [
+    "DB_DATABASE=bench",
+    "DB_HOST=postgres.dbos.svc.cluster.local",
+    "DB_PASSWORD=unused",
+    "DB_USER=postgres",
+    "JAVA_TOOL_OPTIONS=-XX:InitialRAMPercentage=60 -XX:MaxRAMPercentage=60 -XX:MaxHeapFreeRatio=100 -XX:+AlwaysPreTouch -Dakka.runtime.call-home.enabled=false ",
+    "REQUIRED_CONTACT_POINT_NR=10",
+    "SELECTOR_LABEL_VALUE=akka-app",
+    "SEQUENTIAL_ON_ENTITY=true",
+    "SEQUENTIAL_ON_LANE=true",
+    "STEP_METRICS_PORT=9464",
+    "WARM_UP=30s"
+  ],
+  "nodes": [
+    {
+      "name": "ip-10-42-12-12.ec2.internal",
+      "pool": "loadgen-dbos",
+      "zone": "us-east-1a",
+      "instance_type": "c8g.2xlarge",
+      "kubelet": "v1.37.4-eks-8332631",
+      "os": "Amazon Linux 2023.12.20261219",
+      "kernel": "6.18.65-135.196.amzn2023.aarch64"
+    },
+    {
+      "name": "ip-10-42-17-67.ec2.internal",
+      "pool": "infra",
+      "zone": "us-east-1a",
+      "instance_type": "m8g.2xlarge",
+      "kubelet": "v1.37.4-eks-8332631",
+      "os": "Amazon Linux 2023.12.20261219",
+      "kernel": "6.18.65-135.196.amzn2023.aarch64"
+    },
+    {
+      "name": "ip-10-42-25-119.ec2.internal",
+      "pool": "apps-dbos",
+      "zone": "us-east-1a",
+      "instance_type": "c8g.4xlarge",
+      "kubelet": "v1.37.4-eks-8332631",
+      "os": "Amazon Linux 2023.12.20261219",
+      "kernel": "6.18.65-135.196.amzn2023.aarch64"
+    },
+    {
+      "name": "ip-10-42-33-200.ec2.internal",
+      "pool": "apps-dbos",
+      "zone": "us-east-1b",
+      "instance_type": "c8g.4xlarge",
+      "kubelet": "v1.37.4-eks-8332631",
+      "os": "Amazon Linux 2023.12.20261219",
+      "kernel": "6.18.65-135.196.amzn2023.aarch64"
+    },
+    {
+      "name": "ip-10-42-35-133.ec2.internal",
+      "pool": "loadgen-dbos",
+      "zone": "us-east-1b",
+      "instance_type": "c8g.2xlarge",
+      "kubelet": "v1.37.4-eks-8332631",
+      "os": "Amazon Linux 2023.12.20261219",
+      "kernel": "6.18.65-135.196.amzn2023.aarch64"
+    },
+    {
+      "name": "ip-10-42-44-25.ec2.internal",
+      "pool": "postgres",
+      "zone": "us-east-1b",
+      "instance_type": "c8g.4xlarge",
+      "kubelet": "v1.37.4-eks-8332631",
+      "os": "Amazon Linux 2023.12.20261219",
+      "kernel": "6.18.65-135.196.amzn2023.aarch64"
+    },
+    {
+      "name": "ip-10-42-5-171.ec2.internal",
+      "pool": "postgres",
+      "zone": "us-east-1a",
+      "instance_type": "c8g.4xlarge",
+      "kubelet": "v1.37.4-eks-8332631",
+      "os": "Amazon Linux 2023.12.20261219",
+      "kernel": "6.18.65-135.196.amzn2023.aarch64"
+    },
+    {
+      "name": "ip-10-42-56-168.ec2.internal",
+      "pool": "infra",
+      "zone": "us-east-1b",
+      "instance_type": "m8g.2xlarge",
+      "kubelet": "v1.37.4-eks-8332631",
+      "os": "Amazon Linux 2023.12.20261219",
+      "kernel": "6.18.65-135.196.amzn2023.aarch64"
+    },
+    {
+      "name": "ip-10-42-68-19.ec2.internal",
+      "pool": "postgres",
+      "zone": "us-east-1c",
+      "instance_type": "c8g.4xlarge",
+      "kubelet": "v1.37.4-eks-8332631",
+      "os": "Amazon Linux 2023.12.20261219",
+      "kernel": "6.18.65-135.196.amzn2023.aarch64"
+    },
+    {
+      "name": "ip-10-42-74-87.ec2.internal",
+      "pool": "apps-dbos",
+      "zone": "us-east-1c",
+      "instance_type": "c8g.4xlarge",
+      "kubelet": "v1.37.4-eks-8332631",
+      "os": "Amazon Linux 2023.12.20261219",
+      "kernel": "6.18.65-135.196.amzn2023.aarch64"
+    },
+    {
+      "name": "ip-10-42-94-221.ec2.internal",
+      "pool": "loadgen-dbos",
+      "zone": "us-east-1c",
+      "instance_type": "c8g.2xlarge",
+      "kubelet": "v1.37.4-eks-8332631",
+      "os": "Amazon Linux 2023.12.20261219",
+      "kernel": "6.18.65-135.196.amzn2023.aarch64"
+    }
+  ],
+  "system_config": "# Patroni dynamic configuration (patronictl show-config)\nloop_wait: 10\npostgresql:\n  parameters:\n    effective_cache_size: 13824MB\n    max_connections: 900\n    shared_buffers: 6912MB\n    synchronous_commit: remote_write\n  pg_hba:\n  - local all all trust\n  - host all all 0.0.0.0/0 trust\n  - host replication all 0.0.0.0/0 trust\n  use_pg_rewind: true\nretry_timeout: 10\nsynchronous_mode: quorum\nsynchronous_mode_strict: true\nsynchronous_node_count: 1\nttl: 30\n\n# PostgreSQL settings changed from their defaults (pg_settings, leader)\napplication_name = psql (client)\nautovacuum_worker_slots = 16 (configuration file)\ncluster_name = postgres (command line)\nDateStyle = ISO, MDY (configuration file)\ndefault_text_search_config = pg_catalog.english (configuration file)\ndynamic_shared_memory_type = posix (configuration file)\neffective_cache_size = 1769472 8kB (configuration file)\nhot_standby = on (command line)\nlc_messages = en_US.UTF-8 (configuration file)\nlc_monetary = en_US.UTF-8 (configuration file)\nlc_numeric = en_US.UTF-8 (configuration file)\nlc_time = en_US.UTF-8 (configuration file)\nlisten_addresses = 0.0.0.0 (command line)\nlog_timezone = Etc/UTC (configuration file)\nmax_connections = 900 (command line)\nmax_locks_per_transaction = 64 (command line)\nmax_prepared_transactions = 0 (command line)\nmax_replication_slots = 10 (command line)\nmax_wal_senders = 10 (command line)\nmax_wal_size = 1024 MB (configuration file)\nmax_worker_processes = 8 (command line)\nmin_wal_size = 80 MB (configuration file)\nport = 5432 (command line)\nrecovery_target =  (configuration file)\nrecovery_target_lsn =  (configuration file)\nrecovery_target_name =  (configuration file)\nrecovery_target_time =  (configuration file)\nrecovery_target_timeline = latest (configuration file)\nrecovery_target_xid =  (configuration file)\nshared_buffers = 884736 8kB (configuration file)\nsynchronous_commit = remote_write (configuration file)\nsynchronous_standby_names = ANY 1 (\"postgres-0\",\"postgres-2\") (configuration file)\nTimeZone = Etc/UTC (configuration file)\ntrack_commit_timestamp = off (command line)\nwal_keep_size = 128 MB (configuration file)\nwal_level = replica (command line)\nwal_log_hints = on (command line)\n# server pods\npostgres-0 ip-10-42-5-171.ec2.internal replica 123456789012.dkr.ecr.us-east-1.amazonaws.com/bench/postgres@sha256:54850b4b21e9d2415b83cfc2c70da43b3639b4dabcc21dc64b4757aca6d0c715 req={\"cpu\":\"15700m\",\"memory\":\"27Gi\"} lim={\"memory\":\"27Gi\"}\npostgres-1 ip-10-42-68-19.ec2.internal primary 123456789012.dkr.ecr.us-east-1.amazonaws.com/bench/postgres@sha256:54850b4b21e9d2415b83cfc2c70da43b3639b4dabcc21dc64b4757aca6d0c715 req={\"cpu\":\"15700m\",\"memory\":\"27Gi\"} lim={\"memory\":\"27Gi\"}\npostgres-2 ip-10-42-44-25.ec2.internal replica 123456789012.dkr.ecr.us-east-1.amazonaws.com/bench/postgres@sha256:54850b4b21e9d2415b83cfc2c70da43b3639b4dabcc21dc64b4757aca6d0c715 req={\"cpu\":\"15700m\",\"memory\":\"27Gi\"} lim={\"memory\":\"27Gi\"}",
+  "target_args": "--dbos-url http://dbos-app.dbos-app.svc.cluster.local:3000 --dbos-appdb postgresql://postgres:dbos@postgres.dbos.svc.cluster.local:5432/bench",
+  "workload_naming": 2,
+  "rate": 1899,
+  "warmup": "60s",
+  "duration": "300s",
+  "p99_limit_ms": 1000
+}

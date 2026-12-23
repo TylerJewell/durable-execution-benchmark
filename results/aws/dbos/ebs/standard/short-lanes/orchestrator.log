@@ -1,0 +1,18 @@
+[orchestrator dbos 23:05:33] batch dbos/ebs/standard/short-lanes: workloads [w1a], points [fixed] (asynchronous points: S3 and S4 timed w1b, S4 at 130%; F1 and F2 timed w4)
+[orchestrator dbos 23:05:35] == w1a/fixed-5342: reset (default layout)
+[dbos 23:05:55] waiting for a Patroni leader and 2 streaming standbys
+[dbos 23:05:56] cluster: {"postgres-0":"Leader","postgres-1":"Quorum Standby","postgres-2":"Quorum Standby"}
+[dbos 23:05:56] recreating database bench on postgres
+[dbos 23:06:24] apps: one Akka cluster of 18 pods
+[orchestrator dbos 23:06:25] job lg-dbos-w1a-fixed-5342-main started (3 × loadgen run --system dbos --workload w1a --dbos-url http://dbos-app.dbos-app.svc.cluster.local:3000 --dbos-appdb postgresql://postgres:dbos@postgres.dbos.svc.cluster.lo)
+[orchestrator dbos 23:12:37] job lg-dbos-w1a-fixed-5342-main complete
+[orchestrator dbos 23:12:39] w1a/fixed-5342/main: {"offered_rate":5342.001,"throughput":5332.116666666667,"ok":1599635,"failed":0,"dropped":0,"unfinished":0,"p50_ms_max":14.799,"p99_ms_max":37.631,"p99_ms":36.639,"steps_match":true,"pass":true}
+[orchestrator dbos 23:12:40] == w1a/fixed-7122: reset (default layout)
+[dbos 23:12:46] waiting for a Patroni leader and 2 streaming standbys
+[dbos 23:12:47] cluster: {"postgres-0":"Leader","postgres-1":"Quorum Standby","postgres-2":"Quorum Standby"}
+[dbos 23:12:47] recreating database bench on postgres
+[dbos 23:13:33] apps: one Akka cluster of 18 pods
+[orchestrator dbos 23:13:35] job lg-dbos-w1a-fixed-7122-main started (3 × loadgen run --system dbos --workload w1a --dbos-url http://dbos-app.dbos-app.svc.cluster.local:3000 --dbos-appdb postgresql://postgres:dbos@postgres.dbos.svc.cluster.lo)
+[orchestrator dbos 23:19:46] job lg-dbos-w1a-fixed-7122-main complete
+[orchestrator dbos 23:19:49] w1a/fixed-7122/main: {"offered_rate":7122,"throughput":7112.079999999999,"ok":2133624,"failed":0,"dropped":0,"unfinished":0,"p50_ms_max":17.855,"p99_ms_max":156.415,"p99_ms":127.295,"steps_match":true,"pass":true}
+[orchestrator dbos 23:19:49] batch dbos/ebs/standard/short-lanes done; failed runs: 0

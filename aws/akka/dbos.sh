@@ -29,8 +29,10 @@ cmd_databases() {
   wait_cluster repair
   for PG in $DB_CLUSTERS; do
     log "recreating database bench on $PG"
-    # the runtime creates its own tables when it starts
-    psql_leader -c "DROP DATABASE IF EXISTS bench WITH (FORCE)" -c "CREATE DATABASE bench" -c "CHECKPOINT"
+    # The runtime creates its own tables when it starts. The A1 preload writes DBOS's table `entity`, which Akka
+    # never reads: an actor that was never written holds zeros, the preloaded state.
+    psql_leader -c "DROP DATABASE IF EXISTS bench WITH (FORCE)" -c "CREATE DATABASE bench" \
+      -c '\connect bench' -c "CREATE TABLE entity (id text PRIMARY KEY, vals bigint[])" -c "CHECKPOINT"
   done
 }
 
@@ -64,7 +66,7 @@ cmd_apps() {
   export APP_IMAGE CONTACT_POINTS=$((APP_REPLICAS / 2 + 1))
   APP_OPTIONS="$APP_OPTIONS$(database_options)"
   apps_down
-  envsubst '${APP_IMAGE} ${APP_REPLICAS} ${CONTACT_POINTS} ${STACK} ${APP_CPU} ${APP_MEMORY} ${APP_OPTIONS}' <"$HERE/app.yaml" | kubectl apply -f - >/dev/null
+  envsubst '${APP_IMAGE} ${APP_REPLICAS} ${CONTACT_POINTS} ${STACK} ${APP_CPU} ${APP_MEMORY} ${APP_OPTIONS} ${SEQUENTIAL_ON_ENTITY} ${SEQUENTIAL_ON_LANE} ${WARM_UP}' <"$HERE/app.yaml" | kubectl apply -f - >/dev/null
   kubectl -n "$APP_NS" rollout status deployment/akka-app --timeout=10m >/dev/null ||
     { app_pods >&2; kubectl -n "$APP_NS" logs deployment/akka-app --tail=40 >&2; die "the app pods did not become ready"; }
   local i seen

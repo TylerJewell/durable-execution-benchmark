@@ -1,0 +1,8 @@
+unix_ms,phase,cause,count
+1797862776739,measure,http_500,21
+1797862777739,measure,http_500,22
+1797862778739,measure,http_500,30
+1797862779738,measure,http_500,20
+1797862780739,measure,http_500,15
+1797862781739,measure,http_500,8
+1797862782739,measure,http_500,1
