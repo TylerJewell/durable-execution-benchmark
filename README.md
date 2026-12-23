@@ -27,6 +27,17 @@ W1a, on gp3 disks with the published pod layout (18 pods of 2 CPUs), the publish
 
 Akka's maximum is 2.75 times that of DBOS and 39% of Restate's. No request failed in any step of the search, and every workflow ran exactly 3 steps. The 75% rows compare different rates: Akka carries 39% of Restate's load there.
 
+W1b, 10 steps, on the same layout. Batch `lanes-8192-w1b` for the maximum and 100/s, and batch `w1b-high2` for 75% of the maximum, both run on 2026-12-22 (UTC).
+
+| | Restate (published) | Akka, lanes | DBOS (published) |
+|---|---|---|---|
+| **Maximum, workflows/s** | 11,751 | **2,532** | 1,419 |
+| **100/s:** p50 / p99 / p99.9, ms | 21.7 / 27.1 / 28.9 | 31.2 / 40.6 / 69.8 | 48.1 / 61.2 / 71.9 |
+| **75% of maximum:** rate | 8,813/s | 1,899/s | 1,064/s |
+| p50 / p99 / p99.9, ms | 63.0 / 122 / 170 | 44.5 / 94.7 / 125.5 | 61.9 / 97.5 / 225 |
+
+Akka's maximum is 1.8 times that of DBOS and 22% of Restate's. No request failed in any step, and every workflow ran exactly 10 steps. In batch `w1b-crash2`, 3 of the 18 pods were deleted under 2,000/s: every request succeeded, and the journal held 10 steps for each workflow and no more.
+
 ### The design
 
 [`/w/seq`](src/main/java/com/example/durable/api/WorkloadEndpoint.java) runs each workflow on a **lane**, an Event Sourced Entity that holds many workflows at once. A workflow's ID picks one of 8,192 lanes. Each command runs one step of one workflow and stores it as one event, and the caller sends the next command once the reply arrives. So each step is durable before the next one starts, as the rules require, at about 3 commits per workflow.

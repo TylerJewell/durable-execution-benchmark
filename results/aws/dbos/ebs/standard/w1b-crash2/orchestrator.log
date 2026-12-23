@@ -1,0 +1,10 @@
+[orchestrator dbos 18:56:50] batch dbos/ebs/standard/w1b-crash2: workloads [w1b], points [fixed] (asynchronous points: S3 and S4 timed w1b, S4 at 130%; F1 and F2 timed w4)
+[orchestrator dbos 18:56:51] == w1b/fixed-2000: reset (default layout)
+[dbos 18:57:11] waiting for a Patroni leader and 2 streaming standbys
+[dbos 18:57:12] cluster: {"postgres-0":"Quorum Standby","postgres-1":"Leader","postgres-2":"Quorum Standby"}
+[dbos 18:57:12] recreating database bench on postgres
+[dbos 18:58:13] apps: one Akka cluster of 18 pods
+[orchestrator dbos 18:58:14] job lg-dbos-w1b-fixed-2000-main started (3 × loadgen run --system dbos --workload w1b --dbos-url http://dbos-app.dbos-app.svc.cluster.local:3000 --dbos-appdb postgresql://postgres:dbos@postgres.dbos.svc.cluster.lo)
+[orchestrator dbos 19:04:26] job lg-dbos-w1b-fixed-2000-main complete
+[orchestrator dbos 19:04:28] w1b/fixed-2000/main: {"offered_rate":2000.0010000000002,"throughput":1998.46,"ok":599538,"failed":0,"dropped":0,"unfinished":0,"p50_ms_max":46.335,"p99_ms_max":189.567,"p99_ms":188.287,"steps_match":false,"pass":true}
+[orchestrator dbos 19:04:28] batch dbos/ebs/standard/w1b-crash2 done; failed runs: 0
