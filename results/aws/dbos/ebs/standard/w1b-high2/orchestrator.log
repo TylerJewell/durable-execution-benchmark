@@ -1,0 +1,18 @@
+[orchestrator dbos 19:05:12] batch dbos/ebs/standard/w1b-high2: workloads [w1b], points [fixed] (asynchronous points: S3 and S4 timed w1b, S4 at 130%; F1 and F2 timed w4)
+[orchestrator dbos 19:05:13] == w1b/fixed-1899: reset (default layout)
+[dbos 19:05:33] waiting for a Patroni leader and 2 streaming standbys
+[dbos 19:05:34] cluster: {"postgres-0":"Quorum Standby","postgres-1":"Leader","postgres-2":"Quorum Standby"}
+[dbos 19:05:34] recreating database bench on postgres
+[dbos 19:06:54] apps: one Akka cluster of 18 pods
+[orchestrator dbos 19:06:56] job lg-dbos-w1b-fixed-1899-main started (3 × loadgen run --system dbos --workload w1b --dbos-url http://dbos-app.dbos-app.svc.cluster.local:3000 --dbos-appdb postgresql://postgres:dbos@postgres.dbos.svc.cluster.lo)
+[orchestrator dbos 19:13:07] job lg-dbos-w1b-fixed-1899-main complete
+[orchestrator dbos 19:13:09] w1b/fixed-1899/main: {"offered_rate":1899,"throughput":1897.3899999999999,"ok":569217,"failed":0,"dropped":0,"unfinished":0,"p50_ms_max":44.383,"p99_ms_max":91.647,"p99_ms":91.263,"steps_match":true,"pass":true}
+[orchestrator dbos 19:13:10] == w1b/fixed-1899: reset (default layout)
+[dbos 19:13:30] waiting for a Patroni leader and 2 streaming standbys
+[dbos 19:13:30] cluster: {"postgres-0":"Quorum Standby","postgres-1":"Leader","postgres-2":"Quorum Standby"}
+[dbos 19:13:30] recreating database bench on postgres
+[dbos 19:14:32] apps: one Akka cluster of 18 pods
+[orchestrator dbos 19:14:33] job lg-dbos-w1b-fixed-1899-main started (3 × loadgen run --system dbos --workload w1b --dbos-url http://dbos-app.dbos-app.svc.cluster.local:3000 --dbos-appdb postgresql://postgres:dbos@postgres.dbos.svc.cluster.lo)
+[orchestrator dbos 19:20:45] job lg-dbos-w1b-fixed-1899-main complete
+[orchestrator dbos 19:20:47] w1b/fixed-1899/main: {"offered_rate":1899,"throughput":1897.3899999999999,"ok":569217,"failed":0,"dropped":0,"unfinished":0,"p50_ms_max":44.511,"p99_ms_max":96.767,"p99_ms":94.655,"steps_match":true,"pass":true}
+[orchestrator dbos 19:20:47] batch dbos/ebs/standard/w1b-high2 done; failed runs: 0

@@ -12,9 +12,12 @@ import com.example.durable.application.CounterEntity;
 import com.example.durable.application.FanOutRun;
 import com.example.durable.application.FanOutWorkflow;
 import com.example.durable.application.FanOutWorkflow.Branches;
+import com.example.durable.application.LaneRun;
+import com.example.durable.application.SequenceRun;
 import com.example.durable.application.SequentialRun;
 import com.example.durable.application.SequentialWorkflow;
 import com.example.durable.domain.StepCounter;
+import com.typesafe.config.Config;
 import java.util.List;
 import java.util.UUID;
 
@@ -30,9 +33,15 @@ public class WorkloadEndpoint extends AbstractHttpEndpoint {
   public record AddRequest(int idx, long delta) {}
 
   private final ComponentClient componentClient;
+  private final Config config;
+  private final boolean sequentialOnEntity;
+  private final boolean sequentialOnLane;
 
-  public WorkloadEndpoint(ComponentClient componentClient) {
+  public WorkloadEndpoint(ComponentClient componentClient, Config config) {
     this.componentClient = componentClient;
+    this.config = config;
+    this.sequentialOnEntity = config.getBoolean("benchmark.sequential-on-entity");
+    this.sequentialOnLane = config.getBoolean("benchmark.sequential-on-lane");
   }
 
   /** W1a, W1b. */
@@ -41,8 +50,32 @@ public class WorkloadEndpoint extends AbstractHttpEndpoint {
     if (steps < 1) {
       return HttpResponses.badRequest("steps must be at least 1");
     }
+    if (sequentialOnLane) {
+      return sequentialOnLane(steps);
+    }
+    if (sequentialOnEntity) {
+      return sequentialOnEntity(steps);
+    }
     return json(SequentialRun.start(componentClient, requestId(), new SequentialWorkflow.Start(steps, 0))
             .await());
+  }
+
+  /** W1a, W1b on an entity instead of a workflow. */
+  @Post("/entity/w/seq/{steps}")
+  public HttpResponse sequentialOnEntity(int steps) {
+    if (steps < 1) {
+      return HttpResponses.badRequest("steps must be at least 1");
+    }
+    return json(SequenceRun.finish(componentClient, requestId(), steps));
+  }
+
+  /** W1a, W1b on entities that hold many sequences each. */
+  @Post("/lane/w/seq/{steps}")
+  public HttpResponse sequentialOnLane(int steps) {
+    if (steps < 1) {
+      return HttpResponses.badRequest("steps must be at least 1");
+    }
+    return json(LaneRun.finish(componentClient, config, requestId(), steps));
   }
 
   /** W2a, W2b. */

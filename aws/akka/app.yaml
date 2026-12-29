@@ -42,9 +42,12 @@ spec:
             - { name: DB_USER, value: postgres }
             - { name: DB_PASSWORD, value: unused }
             - { name: STEP_METRICS_PORT, value: "9464" }
+            - { name: SEQUENTIAL_ON_ENTITY, value: "${SEQUENTIAL_ON_ENTITY}" }
+            - { name: SEQUENTIAL_ON_LANE, value: "${SEQUENTIAL_ON_LANE}" }
+            - { name: WARM_UP, value: "${WARM_UP}" }
             # akka.sh license creates it; without one, Akka stops after 15 minutes
             - name: AKKA_LICENSE_KEY
-              valueFrom: { secretKeyRef: { name: akka-license, key: key, optional: true } }
+              valueFrom: { secretKeyRef: { name: akka-license, key: key } }
             # Heap settings from Akka's self-managed deployment documentation
             - { name: JAVA_TOOL_OPTIONS, value: "-XX:InitialRAMPercentage=60 -XX:MaxRAMPercentage=60 -XX:MaxHeapFreeRatio=100 -XX:+AlwaysPreTouch -Dakka.runtime.call-home.enabled=false ${APP_OPTIONS}" }
           ports:

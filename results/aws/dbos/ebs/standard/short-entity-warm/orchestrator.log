@@ -1,0 +1,18 @@
+[orchestrator dbos 22:49:59] batch dbos/ebs/standard/short-entity-warm: workloads [w1a], points [fixed] (asynchronous points: S3 and S4 timed w1b, S4 at 130%; F1 and F2 timed w4)
+[orchestrator dbos 22:50:00] == w1a/fixed-5342: reset (default layout)
+[dbos 22:50:22] waiting for a Patroni leader and 2 streaming standbys
+[dbos 22:50:22] cluster: {"postgres-0":"Leader","postgres-1":"Quorum Standby","postgres-2":"Quorum Standby"}
+[dbos 22:50:22] recreating database bench on postgres
+[dbos 22:51:17] apps: one Akka cluster of 18 pods
+[orchestrator dbos 22:51:18] job lg-dbos-w1a-fixed-5342-main started (3 × loadgen run --system dbos --workload w1a --dbos-url http://dbos-app.dbos-app.svc.cluster.local:3000 --dbos-appdb postgresql://postgres:dbos@postgres.dbos.svc.cluster.lo)
+[orchestrator dbos 22:57:30] job lg-dbos-w1a-fixed-5342-main complete
+[orchestrator dbos 22:57:33] w1a/fixed-5342/main: {"offered_rate":5342.001,"throughput":5332.116666666667,"ok":1599635,"failed":0,"dropped":0,"unfinished":0,"p50_ms_max":17.759,"p99_ms_max":54.847,"p99_ms":54.719,"steps_match":false,"pass":true}
+[orchestrator dbos 22:57:33] == w1a/fixed-7122: reset (default layout)
+[dbos 22:57:54] waiting for a Patroni leader and 2 streaming standbys
+[dbos 22:57:55] cluster: {"postgres-0":"Leader","postgres-1":"Quorum Standby","postgres-2":"Quorum Standby"}
+[dbos 22:57:55] recreating database bench on postgres
+[dbos 22:58:49] apps: one Akka cluster of 18 pods
+[orchestrator dbos 22:58:50] job lg-dbos-w1a-fixed-7122-main started (3 × loadgen run --system dbos --workload w1a --dbos-url http://dbos-app.dbos-app.svc.cluster.local:3000 --dbos-appdb postgresql://postgres:dbos@postgres.dbos.svc.cluster.lo)
+[orchestrator dbos 23:05:02] job lg-dbos-w1a-fixed-7122-main complete
+[orchestrator dbos 23:05:05] w1a/fixed-7122/main: {"offered_rate":7122,"throughput":7112.079999999999,"ok":2133624,"failed":0,"dropped":0,"unfinished":0,"p50_ms_max":21.423,"p99_ms_max":4345.855,"p99_ms":4333.567,"steps_match":false,"pass":false}
+[orchestrator dbos 23:05:05] batch dbos/ebs/standard/short-entity-warm done; failed runs: 0

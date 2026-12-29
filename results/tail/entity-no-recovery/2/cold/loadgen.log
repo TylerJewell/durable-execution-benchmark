@@ -1,0 +1,5 @@
+phase measure     250.0 req/s for 30s
+PHASE 0 measured name=measure rate=250 t=2026-12-21T21:02:01.358472612Z
+PHASE 1 end t=2026-12-21T21:02:31.358472612Z
+measure    rate    250.0/s  ok     7467  failed      0  dropped      0  retries      0  p50    20.78 ms  p99  1067.01 ms  max  1129.47 ms
+exit code 0

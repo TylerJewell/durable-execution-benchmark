@@ -1,0 +1,101 @@
+{
+  "system": "dbos",
+  "workload": "w1b",
+  "run_id": "lanes-8192-w1b-w1b-low-main",
+  "instances": [
+    "i0",
+    "i1",
+    "i2"
+  ],
+  "unfinished": 0,
+  "phases": [
+    {
+      "name": "warmup",
+      "kind": "warmup",
+      "measured": false,
+      "planned_s": 60,
+      "offered_rate": 99.999,
+      "start": "2026-12-22T17:07:48.254918629Z",
+      "end": "2026-12-22T17:08:48.326451232Z",
+      "scheduled": 5951,
+      "dropped": 0,
+      "ok": 5951,
+      "failed": 0,
+      "retries": 0,
+      "reattaches": 0,
+      "throughput": 99.18333333333334,
+      "failures_by_cause": {},
+      "attempt_errors_by_cause": {},
+      "latency_source": "exact",
+      "latency": {
+        "count": 5951,
+        "mean_ms": 31.698055452865045,
+        "p50_ms": 31.151,
+        "p90_ms": 37.247,
+        "p99_ms": 42.879,
+        "p999_ms": 69.823,
+        "max_ms": 90.047,
+        "hdr": "HISTFAAAAsd42ixUTY6kNQzNvM/lchuPx7jTmUwUPkqloqcRP0u2oxEHgDtwEiRuMCdAYsMBOAkS52DLDuXrLqnyJe/Z71my7Pnbp/tS6Nfy/Ntevq/W8c+nP8qHf5+B33/Gn69wxlf4Bu/wEQ94IJxQcAYKHnCmgg0bTniDQnSHM59kPbfFrxP4DLTh85d3wYlAAO7pRAd9BBUQAQSiQgQqDGxMkEWsO7aDWLcjpKycddL2nFtWMFB4ZWP9mUEA01IoQlh1ywK5LEnQggsKsAyIaZEgJlrSS0a5KJikMISVSYjBIlyYlqoCSkJ0VL6seJlDRAiFhIwNLCqkrMS6EQuLkEJNmJcQwZnIbJkIq6gKCZPosoEyw1TcRU1E2EJd1E05yDyqLpCrmJmaVq5WjN2rLUrT2E04hF3c08Iru6ukSrCFDxsqPbSymgwOTQ9xjXDrbm7a8uIe3SLycrVhbV523+us2aL2MVqP2uvufdxaq33PvbYfWqsjnzJnu3nL67DZbYy+93HbY7TR9xyttzbHvPUxa5t91vE4+szbbNNrzWz5NOalR+bw4dX9+3qro07vGWZVvXrWpr16ek1r0bVH+szcm6b2llkv4ekZGq6juniNcNdezTXEI1Nnp+jpNvf9cUTu/XFcrlFvUR8vdcy8Zt1nPl3niDlbXr69xLjt7bG2HtkuM6+9h9fWotU6fB+t2bBaq3uMzN6iRWpE9ZEZh1UapUWLmmHV0qVb7UdHeHBLeF39U6+rD2Sa4SZuIRZq1shMVv1sTOICJVMzIxVlZmfhQjB2qLAwQ8DMIGUhpsIgJggBVJiJCgtQsK03iLeD37gQ6TFaCz2GbQUQ8ctEF1oXnI4lQOcDOOPuWQlvjknFF3iDd3iPD8dm+BIn4DXOx/SvzfGW7vCw4u/wC32Ngnt8h783vMd/r/AT7vAWH/EaP+KvDf8PAPSWPMA="
+      },
+      "instance_p99_ms": {
+        "i0": 43.135,
+        "i1": 42.687,
+        "i2": 42.495
+      },
+      "send_lag": {
+        "count": 5951,
+        "mean_ms": 0.5491851789615192,
+        "p50_ms": 0.55,
+        "p90_ms": 0.961,
+        "p99_ms": 1.057,
+        "p999_ms": 1.074,
+        "max_ms": 1.318,
+        "hdr": "HISTFAAAAil42iyU2401RQyEhz6mKJVKJcs0oxFabSC8kBwZbArkQCbEQQioz79+aMsXfX2xqj/++vr1uuqP64e9vv1PZ/n36+/rz/++C2u9lgUNddstejKhpnf4e6SSVEMZkqWkNxMyZlWhFMgOG1q1qorHsbhWrZ+r1oW1XnWta1VBC4BADxBEbouqGD3q7kZyt2WzRjk1aO8tBbGKcEjSWibFCWNp43SI3UIHpqjGbUcOqrNbHe905Jt0LWw605lJy9buBoQq92q1HiZEks/RdCAzIzja9tBEZqUkoQLALtKJZIU0uuSrTqVBR+IuDizjHq4cagkWesu0N/MpS834wUPepSttk6Eeo9l8EHUitdWR1g5i02nAN4wxjWm/XxHpcFvnkqF9IKWW/WBTkeh2kpBqcUy9Abfg5jih7A0MBZDtAz6tJbnDRFeEDovppgVBmfEJDmEAaz3ONlqQmne81TQiWwiCgglDbm0On4duBjDaDfMjoPYZU4mt9+4u1polqtsysiSnGAE7JT46p8Ck3XWTcHtLeSKNdd8r6vfAIKRqxKjT9qTRUXaNdyx2KXALiftkmopK0Hj3yECGJ5f16IPeaCt1+YY0ym4pY0MtaodY1FtB94bJXkzGdWCcAQ1xNNyQKKSbnN4YyRRWc0AYJ5h1k1t+z8PqW2Nl0NuLbx27IkoCqeZzUADMUaXLVETyNpYWfGxD2ySJo9211rrOb/HL+m3981r/DwBm7zQq"
+      }
+    },
+    {
+      "name": "measure",
+      "kind": "measured",
+      "measured": true,
+      "planned_s": 300,
+      "offered_rate": 99.999,
+      "start": "2026-12-22T17:08:48.254918629Z",
+      "end": "2026-12-22T17:13:48.326451232Z",
+      "scheduled": 30142,
+      "dropped": 0,
+      "ok": 30142,
+      "failed": 0,
+      "retries": 0,
+      "reattaches": 0,
+      "throughput": 100.47333333333334,
+      "failures_by_cause": {},
+      "attempt_errors_by_cause": {},
+      "latency_source": "exact",
+      "latency": {
+        "count": 30142,
+        "mean_ms": 30.2825927941079,
+        "p50_ms": 29.935,
+        "p90_ms": 35.327,
+        "p99_ms": 40.607,
+        "p999_ms": 67.135,
+        "max_ms": 93.503,
+        "hdr": "HISTFAAABNl42iyUf2vjyBnH9TyajCeTiU7RagedcF3ViKC6wjXCGGEWVxXGNakxwhijGhO2xrjGmLCEEI4lmMWYEEIIaS5cQzmWYxvCkj/K0T8W+kb6OvoSirR90Gi+z+/561Pcfv9KUaiufDX1/zdkv/98/6T87r9fA/9OUMECHuC3RMVX+AoLWEAkCuIB7uAu7mYCFdxBRBWxgCrJJFEJUwnZQ4UQinmOkLwNCVU5JwSzPBKKBBnTBEUlk4QyJIQxZERnlBJBCEMqNCZQ4QpFITjjjFCCGuOCEMoYEZwySijhucsEzQ7VCCec82woUk4J5UznhAld07ignGosDyKTOnKB3OAaEYYQQhO6yXTOGWNcajozdF0YXGO6EJqhCU3nuia4JnVbsy2mS0MzpSVsIaVp6pkZ0hAG54IbltR0+1CXwpS6tHXT1C2mC8MyLZuzorBKlimZq1vSlLJo2pbjOja39KIjPS6L3NalRk1pWbZVLFol1zZc03FsuyTLRdutlOyKZppm2bGlYRcdtyS9YlkGTqkkS2W76ti+7bhVzy/7xYrjWa7tNmqVctmVvus6ruN5gV+plLyKV26UiqFe8cK6rJWrFekHYeyFYViu1eueXw/rXrsaNP2oXvaDsFbt1Q6bnfBN1W82mmGnXu8EURi/aTbDbhBH9VbUaPeCuH5UrfVGrTBKw2G/HfWSZNgZdpPRMB10OqNoPBtMjsaL4fFJ2h0t09VktVilJ8fDeTq9GC7fLk8uYTJdny4X72cbOFuPRuvFB7iDH+D8bHEN69XiDm7gFp7hFi5hCw/wE1x8gFt4gBu4gwd4hA9wCet7+AmuYQvPcAcbuIUNbOAKXuAefoB7eIYX+Bk+wxNc5dN+hvVHuIGLz3n0C2zhE3yET/AJHuEJvsC/4AV+hL/D+89wA4/52h/hPt+6gSd4gGe4h4sNvMA1fIR3t/BPuIQNzLdwfgkf4LvZ6uLdI5xu4AZuYAuL9fuLK9jA+XwLW5hcw2wD17A6O+1ewjRdJdOTBxjNF6vZ/Cwdt0/eptP5cJamk8lyedKbJt3xeLRKBklrOuiNj8M0bvf73SRtd4/jdnc07E/6vbDXj5Nxd/Ym7iSt1qDRbxxFST8+arbCftQ5SltxFAZJtz940621wyAK/Frn/ArOb2C+nqZXsN7A8ruL1WyZnk0Ws9OT03f949l82Xs7OJ72JsPJ8iya9geTaNzuDzvJYBYnzUGYRK360fQo7vajfhJE9fYoiDppHMbN42bcaAbNerParkWx1/aDmu+XW6244dfCwyCuOX5Y69Y8v9uoljqHdslzvKLjhyWvblaaZTvwD91Dp1xxpFdzi7ZVLhmuYZq2wx2raGm6LNmubeuGbRsWF9I0NMmFoQuuC8G5ITjljOucMoNyTillnHDGOaOaxgSjnBOOGRM4oSwDEWMZPnKjhOSKKVkuc5CgQhAVVJAgxZw+SBRUiYq4S/CbDHR5QX72vl5KjsqdTKq4m7sKQRVxH1ElBYIKqnlBARX8Ayr4WzxABfexkFUckF/hDmbf62zBN6iiiq/It/gad3Af/4ivcRf/jL/PuIu/xF/ny/bwT/gb3MN/QD5IRZL1ZU/NmU0UPEA1m467eRoPcB/3cBdV/AUW8K+AfwP8S9a+j/v4vwEAyD357g=="
+      },
+      "instance_p99_ms": {
+        "i0": 40.319,
+        "i1": 40.831,
+        "i2": 40.575
+      },
+      "send_lag": {
+        "count": 30142,
+        "mean_ms": 0.553541105434278,
+        "p50_ms": 0.555,
+        "p90_ms": 0.964,
+        "p99_ms": 1.055,
+        "p999_ms": 1.076,
+        "max_ms": 1.65,
+        "hdr": "HISTFAAAAyB42iyR0WqkRRCFk39jDMMShrgOQ4jLEIbxp2mapinKoijKpiiapvkZfsISlqDiheC17+Ab7Cv4TL6CF97oG0hwz8U5B87d+R5+//TVxcXVjxf/683nvHy1Pz/9cfH9P5+Hq2m62QU8zAqOIZL2laQwwIfHZMbPoiM38yUkeDk3JEZjegr7EpDxkB8P97vjKR8z6cPx/v79br+9293eXW/2d9ubm7fbq9vNZrO52m03t9ebd++2b7dvt7v9/TyDHI/RDo8QI5XEuRRqCVViEqaBBLlhWSSHZuPUdCQuo/WBzRVDqebstehgBB9mQ40baMG+MKoQoCZsCqOQa+3AB+211idN5MB8hkjoENSbdMa8BhWJg1OWpDFQqStKZUuLcV26BvJclpTVsKplQS29WoPUXLsYqTlxWjx2phxGKhS9HGdwkN7XxWFmtjS8lBwzf1hGHvWpFB4JGnRAjcsJHVkbO7F80FDJ2CmCYUwhF6xiC6uyqckvRc/VMJaajeYKdG4lCmvD5tyMqBcqPSZbmvS61pOK0KopFhB5GTVZ7V7MpBiTkpCC55hPoUuh+CLhsUlRfb2Qc1PNFpdUmkMFxuzHOQm1qHA0eIoLE9mobQByymt2XLIiUCY4PlsqLBAGnhdKaqixFtD1EWsEoxizrILRbCkLZjdNCKdRDZUPuZIZx4wjheeWC5kJp4HsXFNDpPc6dz5r4VVCKHYes+LPGHpzX1WFjWyJ1TA7O52ZUZYCyLBqpx9cA8c2zxLprIrzUZL2hjGh8qq5iTC7kGQ2tm4AH1/B8NJWr3i2Tn7KGUhShlpJGdB85G4nABDdY0TsRKOBei7uc03JZvbGOaWiB8cUOw/vTq3mKordcqIqASp5eKytaasLz2Bau2R8YjJpzWZdq3it0mJt9NGwLlRKhkWCyU+z1KY1eaXhuLQqZYTAjUbEMreKls99aQEdbc4rmmsNVaigZqjurFlZctGRQTUne44A5cAPd/cP+/323c3t7fVuO22ur6fpzTRdTVfTF6/t6+nX6WL6dvpm+vdy+m76bfr7cvpy+uty+m8Ab930pw=="
+      }
+    }
+  ]
+}

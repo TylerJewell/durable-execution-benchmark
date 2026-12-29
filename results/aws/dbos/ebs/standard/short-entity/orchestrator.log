@@ -1,0 +1,19 @@
+[orchestrator dbos 22:30:30] batch dbos/ebs/standard/short-entity: workloads [w1a], points [fixed] (asynchronous points: S3 and S4 timed w1b, S4 at 130%; F1 and F2 timed w4)
+[orchestrator dbos 22:30:31] == w1a/fixed-5342: reset (default layout)
+[dbos 22:30:31] waiting for a Patroni leader and 2 streaming standbys
+[dbos 22:30:32] cluster: {"postgres-0":"Leader","postgres-1":"Quorum Standby","postgres-2":"Quorum Standby"}
+[dbos 22:30:32] recreating database bench on postgres
+NOTICE:  database "bench" does not exist, skipping
+[dbos 22:31:06] apps: one Akka cluster of 18 pods
+[orchestrator dbos 22:31:07] job lg-dbos-w1a-fixed-5342-main started (3 × loadgen run --system dbos --workload w1a --dbos-url http://dbos-app.dbos-app.svc.cluster.local:3000 --dbos-appdb postgresql://postgres:dbos@postgres.dbos.svc.cluster.lo)
+[orchestrator dbos 22:37:19] job lg-dbos-w1a-fixed-5342-main complete
+[orchestrator dbos 22:37:21] w1a/fixed-5342/main: {"offered_rate":5342.001,"throughput":5332.116666666667,"ok":1599635,"failed":0,"dropped":0,"unfinished":0,"p50_ms_max":18.047,"p99_ms_max":74.175,"p99_ms":73.535,"steps_match":true,"pass":true}
+[orchestrator dbos 22:37:22] == w1a/fixed-7122: reset (default layout)
+[dbos 22:37:43] waiting for a Patroni leader and 2 streaming standbys
+[dbos 22:37:43] cluster: {"postgres-0":"Leader","postgres-1":"Quorum Standby","postgres-2":"Quorum Standby"}
+[dbos 22:37:43] recreating database bench on postgres
+[dbos 22:38:09] apps: one Akka cluster of 18 pods
+[orchestrator dbos 22:38:11] job lg-dbos-w1a-fixed-7122-main started (3 × loadgen run --system dbos --workload w1a --dbos-url http://dbos-app.dbos-app.svc.cluster.local:3000 --dbos-appdb postgresql://postgres:dbos@postgres.dbos.svc.cluster.lo)
+[orchestrator dbos 22:49:24] job lg-dbos-w1a-fixed-7122-main complete
+[orchestrator dbos 22:49:26] w1a/fixed-7122/main: {"offered_rate":7122,"throughput":1672.7733333333333,"ok":501832,"failed":135068,"dropped":1496724,"unfinished":1,"p50_ms_max":5050.367,"p99_ms_max":65110.015,"p99_ms":65110.015,"steps_match":false,"pass":false}
+[orchestrator dbos 22:49:27] batch dbos/ebs/standard/short-entity done; failed runs: 0

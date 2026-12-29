@@ -1,7 +1,5 @@
 package com.example.durable;
 
-import akka.javasdk.ServiceSetup;
-import akka.javasdk.annotations.Setup;
 import com.example.durable.domain.StepCounter;
 import com.sun.net.httpserver.HttpServer;
 import java.io.IOException;
@@ -13,11 +11,11 @@ import java.nio.charset.StandardCharsets;
  * Serves this process's step count where the published benchmark's orchestrator reads it: in
  * Prometheus format, on a port of its own. Off unless STEP_METRICS_PORT is set.
  */
-@Setup
-public class StepMetrics implements ServiceSetup {
+final class StepMetrics {
 
-  @Override
-  public void onStartup() {
+  private StepMetrics() {}
+
+  static void start() {
     var port = System.getenv("STEP_METRICS_PORT");
     if (port == null) {
       return;

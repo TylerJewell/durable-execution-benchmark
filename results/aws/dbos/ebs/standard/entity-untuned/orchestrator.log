@@ -1,0 +1,145 @@
+[orchestrator dbos 14:50:00] batch dbos/ebs/standard/entity-untuned: workloads [w1a], points [low max high] (asynchronous points: S3 and S4 timed w1b, S4 at 130%; F1 and F2 timed w4)
+[orchestrator dbos 14:50:01] == w1a/low: reset (default layout)
+[dbos 14:50:01] waiting for a Patroni leader and 2 streaming standbys
+[dbos 14:50:02] cluster: {"postgres-0":"Quorum Standby","postgres-1":"Leader","postgres-2":"Quorum Standby"}
+[dbos 14:50:02] recreating database bench on postgres
+NOTICE:  database "bench" does not exist, skipping
+[dbos 14:50:33] apps: one Akka cluster of 18 pods
+[orchestrator dbos 14:50:34] job lg-dbos-w1a-low-main started (3 × loadgen run --system dbos --workload w1a --dbos-url http://dbos-app.dbos-app.svc.cluster.local:3000 --dbos-appdb postgresql://postgres:dbos@postgres.dbos.svc.cluster.lo)
+[orchestrator dbos 14:56:46] job lg-dbos-w1a-low-main complete
+[orchestrator dbos 14:56:48] w1a/low/main: {"offered_rate":99.999,"throughput":100.47333333333334,"ok":30142,"failed":0,"dropped":0,"unfinished":0,"p50_ms_max":12.551,"p99_ms_max":17.583,"p99_ms":17.343,"steps_match":true,"pass":true}
+[orchestrator dbos 14:56:48] == w1a/max: reset (default layout)
+[dbos 14:57:02] waiting for a Patroni leader and 2 streaming standbys
+[dbos 14:57:02] cluster: {"postgres-0":"Quorum Standby","postgres-1":"Leader","postgres-2":"Quorum Standby"}
+[dbos 14:57:02] recreating database bench on postgres
+[dbos 14:57:27] apps: one Akka cluster of 18 pods
+[orchestrator dbos 14:59:27] server tier idle: 0 cores
+[orchestrator dbos 14:59:29] job lg-dbos-w1a-max-ref-10 started (3 × loadgen run --system dbos --workload w1a --dbos-url http://dbos-app.dbos-app.svc.cluster.local:3000 --dbos-appdb postgresql://postgres:dbos@postgres.dbos.svc.cluster.lo)
+[orchestrator dbos 15:01:09] job lg-dbos-w1a-max-ref-10 complete
+[orchestrator dbos 15:01:11] w1a/max/ref-10: {"offered_rate":9.999,"throughput":10.066666666666666,"ok":604,"failed":0,"dropped":0,"unfinished":0,"p50_ms_max":22.447,"p99_ms_max":27.311,"p99_ms":27.055,"steps_match":true,"pass":true}
+[orchestrator dbos 15:01:11] w1a: reference p50 at 10/s = 22.111 ms (pass: true); p99 limit = 1000 ms
+[orchestrator dbos 15:01:11] job lg-dbos-w1a-max-s00-500 started (3 × loadgen run --system dbos --workload w1a --dbos-url http://dbos-app.dbos-app.svc.cluster.local:3000 --dbos-appdb postgresql://postgres:dbos@postgres.dbos.svc.cluster.lo)
+[orchestrator dbos 15:02:52] job lg-dbos-w1a-max-s00-500 complete
+[orchestrator dbos 15:02:54] w1a/max/s00-500: {"offered_rate":500.001,"throughput":501.73333333333335,"ok":30104,"failed":0,"dropped":0,"unfinished":0,"p50_ms_max":13.503,"p99_ms_max":20.399,"p99_ms":19.647,"steps_match":true,"pass":true}
+[orchestrator dbos 15:02:54] job lg-dbos-w1a-max-s01-750 started (3 × loadgen run --system dbos --workload w1a --dbos-url http://dbos-app.dbos-app.svc.cluster.local:3000 --dbos-appdb postgresql://postgres:dbos@postgres.dbos.svc.cluster.lo)
+[orchestrator dbos 15:04:35] job lg-dbos-w1a-max-s01-750 complete
+[orchestrator dbos 15:04:37] w1a/max/s01-750: {"offered_rate":750,"throughput":745.2333333333333,"ok":44714,"failed":0,"dropped":0,"unfinished":0,"p50_ms_max":12.639,"p99_ms_max":16.959,"p99_ms":16.783,"steps_match":true,"pass":true}
+[orchestrator dbos 15:04:37] job lg-dbos-w1a-max-s02-1125 started (3 × loadgen run --system dbos --workload w1a --dbos-url http://dbos-app.dbos-app.svc.cluster.local:3000 --dbos-appdb postgresql://postgres:dbos@postgres.dbos.svc.cluster.lo)
+[orchestrator dbos 15:06:18] job lg-dbos-w1a-max-s02-1125 complete
+[orchestrator dbos 15:06:20] w1a/max/s02-1125: {"offered_rate":1125,"throughput":1122.85,"ok":67371,"failed":0,"dropped":0,"unfinished":0,"p50_ms_max":12.943,"p99_ms_max":21.839,"p99_ms":21.695,"steps_match":true,"pass":true}
+[orchestrator dbos 15:06:20] job lg-dbos-w1a-max-s03-1688 started (3 × loadgen run --system dbos --workload w1a --dbos-url http://dbos-app.dbos-app.svc.cluster.local:3000 --dbos-appdb postgresql://postgres:dbos@postgres.dbos.svc.cluster.lo)
+[orchestrator dbos 15:08:01] job lg-dbos-w1a-max-s03-1688 complete
+[orchestrator dbos 15:08:03] w1a/max/s03-1688: {"offered_rate":1688.0010000000002,"throughput":1679.1999999999998,"ok":100752,"failed":0,"dropped":0,"unfinished":0,"p50_ms_max":13.439,"p99_ms_max":30.975,"p99_ms":30.015,"steps_match":true,"pass":true}
+[orchestrator dbos 15:08:03] job lg-dbos-w1a-max-s04-2532 started (3 × loadgen run --system dbos --workload w1a --dbos-url http://dbos-app.dbos-app.svc.cluster.local:3000 --dbos-appdb postgresql://postgres:dbos@postgres.dbos.svc.cluster.lo)
+[orchestrator dbos 15:09:44] job lg-dbos-w1a-max-s04-2532 complete
+[orchestrator dbos 15:09:46] w1a/max/s04-2532: {"offered_rate":2532,"throughput":2525.9333333333334,"ok":151556,"failed":0,"dropped":0,"unfinished":0,"p50_ms_max":14.183,"p99_ms_max":25.695,"p99_ms":25.151,"steps_match":true,"pass":true}
+[orchestrator dbos 15:09:46] job lg-dbos-w1a-max-s05-3798 started (3 × loadgen run --system dbos --workload w1a --dbos-url http://dbos-app.dbos-app.svc.cluster.local:3000 --dbos-appdb postgresql://postgres:dbos@postgres.dbos.svc.cluster.lo)
+[orchestrator dbos 15:11:27] job lg-dbos-w1a-max-s05-3798 complete
+[orchestrator dbos 15:11:29] w1a/max/s05-3798: {"offered_rate":3798,"throughput":3798.0166666666664,"ok":227881,"failed":0,"dropped":0,"unfinished":0,"p50_ms_max":15.071,"p99_ms_max":31.023,"p99_ms":30.911,"steps_match":true,"pass":true}
+[orchestrator dbos 15:11:29] job lg-dbos-w1a-max-s06-5697 started (3 × loadgen run --system dbos --workload w1a --dbos-url http://dbos-app.dbos-app.svc.cluster.local:3000 --dbos-appdb postgresql://postgres:dbos@postgres.dbos.svc.cluster.lo)
+[orchestrator dbos 15:13:09] job lg-dbos-w1a-max-s06-5697 complete
+[orchestrator dbos 15:13:12] w1a/max/s06-5697: {"offered_rate":5697,"throughput":5696.866666666667,"ok":341812,"failed":0,"dropped":0,"unfinished":0,"p50_ms_max":17.023,"p99_ms_max":45.279,"p99_ms":44.735,"steps_match":true,"pass":true}
+[orchestrator dbos 15:13:12] job lg-dbos-w1a-max-s07-8546 started (3 × loadgen run --system dbos --workload w1a --dbos-url http://dbos-app.dbos-app.svc.cluster.local:3000 --dbos-appdb postgresql://postgres:dbos@postgres.dbos.svc.cluster.lo)
+[orchestrator dbos 15:14:52] job lg-dbos-w1a-max-s07-8546 complete
+[orchestrator dbos 15:14:55] w1a/max/s07-8546: {"offered_rate":8546.001,"throughput":8534.3,"ok":512058,"failed":0,"dropped":0,"unfinished":0,"p50_ms_max":20.127,"p99_ms_max":4012.031,"p99_ms":4007.935,"steps_match":true,"pass":false}
+[dbos 15:15:55] idle: judged by the step counter and the servers' CPU
+[orchestrator dbos 15:15:55] quiet (settle): server tier at 4.07 cores, waiting for <= 1.00
+[orchestrator dbos 15:17:56] quiet (settle): server tier at 4.5 cores, waiting for <= 1.00
+[orchestrator dbos 15:19:56] quiet (settle): server tier at 0.01 cores, waiting for <= 1.00
+[orchestrator dbos 15:20:26] quiet (settle): server tier at 0.01 cores (idle 0) after 271 s
+[orchestrator dbos 15:20:26] job lg-dbos-w1a-max-c0-5697 started (3 × loadgen run --system dbos --workload w1a --dbos-url http://dbos-app.dbos-app.svc.cluster.local:3000 --dbos-appdb postgresql://postgres:dbos@postgres.dbos.svc.cluster.lo)
+[orchestrator dbos 15:31:09] job lg-dbos-w1a-max-c0-5697 complete
+[orchestrator dbos 15:31:11] w1a/max/c0-5697: {"offered_rate":5697,"throughput":5691.753333333333,"ok":3415052,"failed":0,"dropped":0,"unfinished":0,"p50_ms_max":17.183,"p99_ms_max":240.383,"p99_ms":238.847,"steps_match":true,"pass":true}
+[dbos 15:32:12] idle: judged by the step counter and the servers' CPU
+[orchestrator dbos 15:32:12] quiet (settle): server tier at 7.9 cores, waiting for <= 1.00
+[orchestrator dbos 15:34:12] quiet (settle): server tier at 8.01 cores, waiting for <= 1.00
+[orchestrator dbos 15:36:12] quiet (settle): server tier at 8.57 cores, waiting for <= 1.00
+[orchestrator dbos 15:38:12] quiet (settle): server tier at 8.36 cores, waiting for <= 1.00
+[orchestrator dbos 15:40:12] quiet (settle): server tier at 4.84 cores, waiting for <= 1.00
+[orchestrator dbos 15:42:12] quiet (settle): server tier at 0.05 cores, waiting for <= 1.00
+[orchestrator dbos 15:42:57] quiet (settle): server tier at 0.07 cores (idle 0) after 645 s
+[orchestrator dbos 15:42:58] job lg-dbos-w1a-max-b1-7122 started (3 × loadgen run --system dbos --workload w1a --dbos-url http://dbos-app.dbos-app.svc.cluster.local:3000 --dbos-appdb postgresql://postgres:dbos@postgres.dbos.svc.cluster.lo)
+[orchestrator dbos 15:53:41] job lg-dbos-w1a-max-b1-7122 complete
+[orchestrator dbos 15:53:43] w1a/max/b1-7122: {"offered_rate":7122,"throughput":7115.421666666666,"ok":4269253,"failed":0,"dropped":0,"unfinished":0,"p50_ms_max":20.895,"p99_ms_max":840.703,"p99_ms":839.679,"steps_match":true,"pass":true}
+[dbos 15:54:44] idle: judged by the step counter and the servers' CPU
+[orchestrator dbos 15:54:44] quiet (settle): server tier at 9.64 cores, waiting for <= 1.00
+[orchestrator dbos 15:56:44] quiet (settle): server tier at 9.71 cores, waiting for <= 1.00
+[orchestrator dbos 15:58:44] quiet (settle): server tier at 8.32 cores, waiting for <= 1.00
+[orchestrator dbos 16:00:44] quiet (settle): server tier at 7.19 cores, waiting for <= 1.00
+[orchestrator dbos 16:02:44] quiet (settle): server tier at 8.1 cores, waiting for <= 1.00
+[orchestrator dbos 16:04:44] quiet (settle): server tier at 10.72 cores, waiting for <= 1.00
+[orchestrator dbos 16:06:44] quiet (settle): server tier at 10.76 cores, waiting for <= 1.00
+[orchestrator dbos 16:08:44] quiet (settle): server tier at 10.84 cores, waiting for <= 1.00
+[orchestrator dbos 16:10:44] quiet (settle): server tier at 10.84 cores, waiting for <= 1.00
+[orchestrator dbos 16:12:44] quiet (settle): server tier at 7.65 cores, waiting for <= 1.00
+[orchestrator dbos 16:14:45] quiet (settle): server tier at 3.31 cores, waiting for <= 1.00
+[orchestrator dbos 16:16:00] quiet (settle): server tier at 0.11 cores (idle 0) after 1276 s
+[orchestrator dbos 16:16:00] job lg-dbos-w1a-max-b2-7834 started (3 × loadgen run --system dbos --workload w1a --dbos-url http://dbos-app.dbos-app.svc.cluster.local:3000 --dbos-appdb postgresql://postgres:dbos@postgres.dbos.svc.cluster.lo)
+[orchestrator dbos 16:26:43] job lg-dbos-w1a-max-b2-7834 complete
+[orchestrator dbos 16:26:45] w1a/max/b2-7834: {"offered_rate":7833.999,"throughput":7827.501666666666,"ok":4696501,"failed":0,"dropped":0,"unfinished":0,"p50_ms_max":23.711,"p99_ms_max":1271.807,"p99_ms":1269.759,"steps_match":true,"pass":false}
+[dbos 16:27:46] idle: judged by the step counter and the servers' CPU
+[orchestrator dbos 16:27:46] quiet (settle): server tier at 10.22 cores, waiting for <= 1.00
+[orchestrator dbos 16:29:46] quiet (settle): server tier at 8.78 cores, waiting for <= 1.00
+[orchestrator dbos 16:31:46] quiet (settle): server tier at 10.53 cores, waiting for <= 1.00
+[orchestrator dbos 16:33:46] quiet (settle): server tier at 10.9 cores, waiting for <= 1.00
+[orchestrator dbos 16:35:46] quiet (settle): server tier at 10.2 cores, waiting for <= 1.00
+[orchestrator dbos 16:37:46] quiet (settle): server tier at 12.68 cores, waiting for <= 1.00
+[orchestrator dbos 16:39:47] quiet (settle): server tier at 12.51 cores, waiting for <= 1.00
+[orchestrator dbos 16:41:47] quiet (settle): server tier at 12.47 cores, waiting for <= 1.00
+[orchestrator dbos 16:43:47] quiet (settle): server tier at 9.22 cores, waiting for <= 1.00
+[orchestrator dbos 16:45:47] quiet (settle): server tier at 12.39 cores, waiting for <= 1.00
+[orchestrator dbos 16:47:47] quiet (settle): server tier at 9.43 cores, waiting for <= 1.00
+[orchestrator dbos 16:49:47] quiet (settle): server tier at 12.44 cores, waiting for <= 1.00
+[orchestrator dbos 16:51:47] quiet (settle): server tier at 7.84 cores, waiting for <= 1.00
+[orchestrator dbos 16:53:47] quiet (settle): server tier at 9.02 cores, waiting for <= 1.00
+[orchestrator dbos 16:55:47] quiet (settle): server tier at 8.41 cores, waiting for <= 1.00
+[orchestrator dbos 16:57:47] quiet (settle): server tier still at 8.37 cores after 30 min (limit 1.00); continuing
+[orchestrator dbos 16:57:48] job lg-dbos-w1a-max-b3-7478 started (3 × loadgen run --system dbos --workload w1a --dbos-url http://dbos-app.dbos-app.svc.cluster.local:3000 --dbos-appdb postgresql://postgres:dbos@postgres.dbos.svc.cluster.lo)
+[orchestrator dbos 17:08:31] job lg-dbos-w1a-max-b3-7478 complete
+[orchestrator dbos 17:08:33] w1a/max/b3-7478: {"offered_rate":7478.001,"throughput":7471.1866666666665,"ok":4482712,"failed":0,"dropped":0,"unfinished":0,"p50_ms_max":28.543,"p99_ms_max":5521.407,"p99_ms":5427.199,"steps_match":true,"pass":false}
+[dbos 17:09:34] idle: judged by the step counter and the servers' CPU
+[orchestrator dbos 17:09:34] quiet (settle): server tier at 10.04 cores, waiting for <= 1.00
+[orchestrator dbos 17:11:34] quiet (settle): server tier at 12.82 cores, waiting for <= 1.00
+[orchestrator dbos 17:13:34] quiet (settle): server tier at 12.89 cores, waiting for <= 1.00
+[orchestrator dbos 17:15:34] quiet (settle): server tier at 12.7 cores, waiting for <= 1.00
+[orchestrator dbos 17:17:34] quiet (settle): server tier at 10.16 cores, waiting for <= 1.00
+[orchestrator dbos 17:19:34] quiet (settle): server tier at 13 cores, waiting for <= 1.00
+[orchestrator dbos 17:21:34] quiet (settle): server tier at 12.88 cores, waiting for <= 1.00
+[orchestrator dbos 17:23:34] quiet (settle): server tier at 12.62 cores, waiting for <= 1.00
+[orchestrator dbos 17:25:35] quiet (settle): server tier at 12.66 cores, waiting for <= 1.00
+[orchestrator dbos 17:27:35] quiet (settle): server tier at 10.98 cores, waiting for <= 1.00
+[orchestrator dbos 17:29:35] quiet (settle): server tier at 10.91 cores, waiting for <= 1.00
+[orchestrator dbos 17:31:35] quiet (settle): server tier at 13.12 cores, waiting for <= 1.00
+[orchestrator dbos 17:33:35] quiet (settle): server tier at 10.61 cores, waiting for <= 1.00
+[orchestrator dbos 17:35:35] quiet (settle): server tier at 13.43 cores, waiting for <= 1.00
+[orchestrator dbos 17:37:35] quiet (settle): server tier at 13.53 cores, waiting for <= 1.00
+[orchestrator dbos 17:39:35] quiet (settle): server tier still at 11.19 cores after 30 min (limit 1.00); continuing
+[orchestrator dbos 17:39:35] job lg-dbos-w1a-max-e1-10683 started (3 × loadgen run --system dbos --workload w1a --dbos-url http://dbos-app.dbos-app.svc.cluster.local:3000 --dbos-appdb postgresql://postgres:dbos@postgres.dbos.svc.cluster.lo)
+[orchestrator dbos 17:41:16] job lg-dbos-w1a-max-e1-10683 complete
+[orchestrator dbos 17:41:18] w1a/max/e1-10683: {"offered_rate":10683,"throughput":10674.099999999999,"ok":640446,"failed":0,"dropped":0,"unfinished":0,"p50_ms_max":36.447,"p99_ms_max":212.095,"p99_ms":210.047,"steps_match":true,"pass":true}
+[dbos 17:42:19] idle: judged by the step counter and the servers' CPU
+[orchestrator dbos 17:42:19] quiet (settle): server tier at 13.24 cores, waiting for <= 1.00
+[orchestrator dbos 17:44:19] quiet (settle): server tier at 12.99 cores, waiting for <= 1.00
+[orchestrator dbos 17:46:19] quiet (settle): server tier at 13 cores, waiting for <= 1.00
+[orchestrator dbos 17:48:19] quiet (settle): server tier at 11.66 cores, waiting for <= 1.00
+[orchestrator dbos 17:50:19] quiet (settle): server tier at 13.41 cores, waiting for <= 1.00
+[orchestrator dbos 17:52:20] quiet (settle): server tier at 13.39 cores, waiting for <= 1.00
+[orchestrator dbos 17:54:20] quiet (settle): server tier at 9.58 cores, waiting for <= 1.00
+[orchestrator dbos 17:56:20] quiet (settle): server tier at 7.33 cores, waiting for <= 1.00
+[orchestrator dbos 17:58:20] quiet (settle): server tier at 0.12 cores (idle 0) after 961 s
+[orchestrator dbos 17:58:20] job lg-dbos-w1a-max-e2-13354 started (3 × loadgen run --system dbos --workload w1a --dbos-url http://dbos-app.dbos-app.svc.cluster.local:3000 --dbos-appdb postgresql://postgres:dbos@postgres.dbos.svc.cluster.lo)
+[orchestrator dbos 18:00:51] job lg-dbos-w1a-max-e2-13354 complete
+[orchestrator dbos 18:00:53] w1a/max/e2-13354: {"offered_rate":13353.999,"throughput":10844.9,"ok":650694,"failed":0,"dropped":148659,"unfinished":0,"p50_ms_max":13418.495,"p99_ms_max":35880.959,"p99_ms":35749.887,"steps_match":true,"pass":false}
+[orchestrator dbos 18:00:53] w1a: extension: 2 steps, up to 13354/s (p99 35880.959 ms; stopped: ceiling or more than 1% lost)
+[orchestrator dbos 18:00:54] w1a: max = 7122/s held 600s at p99 <= 1000 ms (lowest failing rate: 7478/s; ramp max 5697/s)
+[orchestrator dbos 18:00:55] w1a/low/main: judged again with the search's p99 limit of 1000 ms: pass true
+7122
+[orchestrator dbos 18:00:56] == w1a/high: reset (default layout)
+[dbos 18:01:17] waiting for a Patroni leader and 2 streaming standbys
+[dbos 18:01:17] cluster: {"postgres-0":"Quorum Standby","postgres-1":"Leader","postgres-2":"Quorum Standby"}
+[dbos 18:01:17] recreating database bench on postgres
+[dbos 18:01:48] apps: one Akka cluster of 18 pods
+[orchestrator dbos 18:01:49] job lg-dbos-w1a-high-main started (3 × loadgen run --system dbos --workload w1a --dbos-url http://dbos-app.dbos-app.svc.cluster.local:3000 --dbos-appdb postgresql://postgres:dbos@postgres.dbos.svc.cluster.lo)
+[orchestrator dbos 18:08:01] job lg-dbos-w1a-high-main complete
+[orchestrator dbos 18:08:03] w1a/high/main: {"offered_rate":5342.001,"throughput":5332.116666666667,"ok":1599635,"failed":0,"dropped":0,"unfinished":0,"p50_ms_max":16.255,"p99_ms_max":48.127,"p99_ms":47.839,"steps_match":true,"pass":true}
+[orchestrator dbos 18:08:04] batch dbos/ebs/standard/entity-untuned done; failed runs: 0

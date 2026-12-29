@@ -9,6 +9,10 @@ S=/published/dbos/setup
   -e 's#reinit postgres #reinit "$PG" #' -e 's#statefulset/postgres #statefulset/"$PG" #' \
   -e 's#^wait_cluster()#wait_one_cluster()#' "$S/dbos.sh" >"$S/published.sh"
 cp "$AWS_DIR"/akka/{dbos.sh,settings.sh,app.yaml,access.yaml} "$S/"
+# The A1 check reads DBOS's counters from its table, which Akka never writes. Akka answers the request Restate's
+# check sends, POST /Counter/<id>/get, so the check reads Akka's counters that way.
+sed -i 's#"verify --system \$SYSTEM \$TARGET_ARGS #"verify --system restate --restate-ingress http://dbos-app.$APP_NS.svc.cluster.local:3000 #' \
+  /published/setup/orchestrator/orchestrate.sh
 cat >/published/setup/terraform/local_override.tf <<'T'
 terraform {
   backend "local" { path = "/app/aws/state/terraform.tfstate" }

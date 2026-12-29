@@ -1,10 +1,14 @@
-# The size of the Akka deployment. The published one for DBOS is 18 pods with 2 CPUs and 4 GiB.
-APP_REPLICAS=3 APP_CPU=12 APP_MEMORY=24Gi
-# 360 connections over all pods, which is the default of 20 for each of 18 pods
-APP_CONNECTIONS=120
-APP_OPTIONS="-Dakka.persistence.r2dbc.connection-factory.max-size=$APP_CONNECTIONS"
-# One or two PostgreSQL clusters, each with its own primary and log. Two share the same three servers, and Akka splits
-# its data between them by workflow ID.
-DB_CLUSTERS="postgres postgres-b"
+# The untuned Akka deployment: the published pod layout, the published database and Akka's default settings.
+APP_REPLICAS=18 APP_CPU=2 APP_MEMORY=4Gi
+# More JVM options for the pods
+APP_OPTIONS=""
+# Whether W1a and W1b run on lanes, entities that hold many sequences each (true), or one entity per sequence
+# (SEQUENTIAL_ON_LANE=false SEQUENTIAL_ON_ENTITY=true), or the workflow (both false)
+SEQUENTIAL_ON_LANE=true SEQUENTIAL_ON_ENTITY=true
+# How long each pod runs sequences before it reports itself ready
+WARM_UP=30s
+# One or two PostgreSQL clusters, each with its own primary and log. Two ("postgres postgres-b") share the same three
+# servers, and Akka splits its data between them by workflow ID. They need APP_CONNECTIONS, the connections per pod.
+DB_CLUSTERS="postgres"
 # The published storage profile: `ebs` is network disks (gp3), `local` is the servers' own NVMe disks.
-DISKS=local
+DISKS=ebs

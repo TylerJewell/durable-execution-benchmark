@@ -1,0 +1,12 @@
+phase warmup     2374.0 req/s for 1m0s
+phase measure    2374.0 req/s for 5m0s
+PHASE 0 warmup name=warmup rate=2374 t=2026-12-21T22:38:12.004499983Z
+PHASE 1 measured name=measure rate=2374 t=2026-12-21T22:39:12.004499983Z
+PHASE 2 end t=2026-12-21T22:44:12.004499983Z
+warmup     rate   2374.0/s  ok   132536  failed  10108  dropped      0  retries 304855  p50 11739.14 ms  p99 63111.17 ms  max 231079.93 ms
+  failures: map[conn:194 http_500:465 timeout:9449]
+  attempt errors: map[conn:71186 http_500:224044 http_503:4455 timeout:15278]
+measure    rate   2374.0/s  ok   165690  failed  44481  dropped 500648  retries 1066114  p50  5050.37 ms  p99 65110.01 ms  max 258473.98 ms
+  failures: map[canceled:1 conn:12 http_500:3451 timeout:41017]
+  attempt errors: map[canceled:1 conn:298867 http_500:749944 http_503:4914 timeout:56869]
+1 requests were still in flight when the drain timed out

@@ -4,6 +4,7 @@ This repository holds an Akka implementation of Restate's [durable execution ben
 
 **The main open question:** what causes the slow seconds under load? They remain after the database moved to much faster disks, and nothing we recorded identifies the cause.
 
+- [Untuned results with lanes](#untuned-results-with-lanes)
 - [Results](#results)
 - [Laptop runs of Akka and Restate](#laptop-runs-of-akka-and-restate)
 - [Limits of the comparison](#limits-of-the-comparison)
@@ -12,6 +13,58 @@ This repository holds an Akka implementation of Restate's [durable execution ben
 - [What was not recorded](#what-was-not-recorded)
 - [Every AWS statistic](docs/STATS.md): 45 measurements, with per-second analysis
 - [Every laptop result](docs/LAPTOP.md)
+
+## Untuned results with lanes
+
+W1a, on gp3 disks with the published pod layout (18 pods of 2 CPUs), the published database and Akka's default settings. Nothing is tuned: the changes are all in the service's code, which uses only the public Akka SDK. Batch `lanes-8192-final`, run on 2026-12-22 (UTC).
+
+| | Restate (published) | Akka, lanes | DBOS (published) |
+|---|---|---|---|
+| **Maximum, workflows/s** | 20,198 | **7,834** | 2,849 |
+| **100/s:** p50 / p99 / p99.9, ms | 10.7 / 13.2 / 14.5 | 11.2 / 17.1 / 26.0 | 17.6 / 22.9 / 39.3 |
+| **75% of maximum:** rate | 15,149/s | 5,876/s | 2,137/s |
+| p50 / p99 / p99.9, ms | 28.2 / 53.8 / 81.6 | 15.1 / 38.6 / 62.2 | 23.8 / 40.5 / 67.8 |
+
+Akka's maximum is 2.75 times that of DBOS and 39% of Restate's. No request failed in any step of the search, and every workflow ran exactly 3 steps. The 75% rows compare different rates: Akka carries 39% of Restate's load there.
+
+W1b, 10 steps, on the same layout. Batch `lanes-8192-w1b` for the maximum and 100/s, and batch `w1b-high2` for 75% of the maximum, both run on 2026-12-22 (UTC).
+
+| | Restate (published) | Akka, lanes | DBOS (published) |
+|---|---|---|---|
+| **Maximum, workflows/s** | 11,751 | **2,532** | 1,419 |
+| **100/s:** p50 / p99 / p99.9, ms | 21.7 / 27.1 / 28.9 | 31.2 / 40.6 / 69.8 | 48.1 / 61.2 / 71.9 |
+| **75% of maximum:** rate | 8,813/s | 1,899/s | 1,064/s |
+| p50 / p99 / p99.9, ms | 63.0 / 122 / 170 | 44.5 / 94.7 / 125.5 | 61.9 / 97.5 / 225 |
+
+Akka's maximum is 1.8 times that of DBOS and 22% of Restate's. No request failed in any step, and every workflow ran exactly 10 steps. In batch `w1b-crash2`, 3 of the 18 pods were deleted under 2,000/s: every request succeeded, and the journal held 10 steps for each workflow and no more.
+
+### The design
+
+[`/w/seq`](src/main/java/com/example/durable/api/WorkloadEndpoint.java) runs each workflow on a **lane**, an Event Sourced Entity that holds many workflows at once. A workflow's ID picks one of 8,192 lanes. Each command runs one step of one workflow and stores it as one event, and the caller sends the next command once the reply arrives. So each step is durable before the next one starts, as the rules require, at about 3 commits per workflow.
+
+- **Fewer, smaller writes.** One entity per workflow ([`SequenceEntity`](src/main/java/com/example/durable/application/SequenceEntity.java), batch `entity-untuned`) cost about 13 commits per workflow, counting the entity's start and its recovery bookkeeping. With 8,192 lanes, each lane's snapshot averaged 38 KB. With 256 lanes it averaged 694 KB, and the write-ahead log grew at about 41 MB/s. PostgreSQL's checkpoints coincided with the slowest seconds.
+- **Recovery.** A timer, [`LaneRecovery`](src/main/java/com/example/durable/application/LaneRecovery.java), asks each lane every 10 s for workflows whose last step is older than 10 s, and finishes them. `bench/crash.py lane` kills the service under load. In its last run, 49 workflows were unfinished at the kill, and all of them finished within 19 s of the restart, each with exactly 10 steps.
+- **Warm-up.** Each pod runs workflows for 30 s before it reports itself ready ([`Startup`](src/main/java/com/example/durable/application/Startup.java)). Without it, fresh pods timed out commands for about a minute, and the backlog reached the measured window.
+- **Repeated request IDs.** A lane remembers a finished workflow for about 2 minutes. A request that repeats an ID within that time gets the stored result. Later, the ID starts a new workflow. One entity per workflow remembers it for as long as the journal is kept.
+
+Steps of several workflows were also batched into one command. Batching lost at every rate tried (batch `short-lanes-batched`) and was removed.
+
+### Fixed-rate comparison of the forms
+
+Fresh pods, 60 s warm-up, then 5 minutes measured, p50 / p99 / p99.9 in ms:
+
+| Batch | Form | 5,342/s | 7,122/s |
+|---|---|---|---|
+| `short-entity` | One entity per workflow | 18.0 / 73.5 / 5,820 | collapsed |
+| `short-entity-warm` | The same, with warm-up | 17.7 / 54.7 / 137 | 21.4 / 4,334 / 4,776 |
+| `short-lanes` | 1,024 lanes | 14.7 / 36.6 / 100 | 17.4 / 127 / 2,603 |
+| `short-lanes-batched` | 256 lanes, batched | 20.0 / 114 / 210 | 44.7 / 625 / 832 |
+| `short-lanes-1024-warm` | 1,024 lanes, warm-up | 15.0 / 42.7 / 160 | 17.5 / 1,295 / 5,780 |
+| `short-lanes-8192-warm` | 8,192 lanes, warm-up | 14.6 / 35.5 / 62.6 | 16.1 / 88.9 / 202 |
+
+A second run of 8,192 lanes at 5,342/s (`short-lanes-8192-warm-r2`) gave 14.7 / 36.2 / 56.9.
+
+The sections below describe the earlier, tuned version, which ran each workflow on Akka's Workflow component.
 
 ## Results
 
@@ -157,6 +210,8 @@ The clusters have been shut down, so this cannot be recovered. **The next run sh
 
 The raw files are unchanged except for two things: the AWS account number is a placeholder, and the Akka runtime's configuration dump and license notices are removed from the container logs.
 
+Batch `lanes-8192-warm` is the same search as `lanes-8192-final`, without a license key. Every pod stopped after 15 minutes, during the 5,697/s step, so it is not a performance result.
+
 Batch `akka-w1a-18pods` contains a run at 1,688/s with 132,167 failures. It is not a performance result: the service had no license key, and the runtime then stops after 15 minutes.
 
 ### Reproduce
@@ -169,6 +224,6 @@ AWS: the scripts create billable servers. Before running them:
 2. Put an Akka license key in `aws/state/license-key`, which git ignores.
 3. Build the image with `mvn install -DskipTests -Pstandalone`.
 
-Then, from `aws/`: `bash bench.sh up.sh 8 dbos` to create the cluster with an automatic shutdown after 8 hours, `bash bench.sh akka.sh license`, `bash bench.sh run.sh dbos WORKLOADS=w1a "POINTS=low max high" BATCH_ID=<name>`, and `bash bench.sh down.sh` to copy the results and delete everything. The automatic shutdown stops only the servers, so `down.sh` is always needed. `aws/akka/settings.sh` sets the disks, pods and databases; PostgreSQL settings are applied with `pg-tune.sh`.
+Then, from `aws/`: `bash bench.sh up.sh 8 dbos` to create the cluster with an automatic shutdown after 8 hours, `bash bench.sh akka.sh license`, `bash bench.sh run.sh dbos WORKLOADS=w1a "POINTS=low max high" BATCH_ID=<name>`, and `bash bench.sh down.sh` to copy the results and delete everything. The automatic shutdown stops only the servers, so `down.sh` is always needed. `aws/akka/settings.sh` sets the disks, pods, databases and the form of W1a, lanes by default; the deployment refuses to start pods before the license secret exists; PostgreSQL settings are applied with `pg-tune.sh`.
 
 The published benchmark is by Restate, under the Apache License 2.0.
